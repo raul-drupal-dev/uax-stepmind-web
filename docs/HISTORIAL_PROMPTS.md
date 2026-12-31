@@ -1,0 +1,104 @@
+# Historial de Prompts e Iteración con IA — StepMind Web
+
+Registro cronológico y estructurado de las instrucciones (*prompts*) utilizadas durante la fase de diseño, arquitectura y maquetación de **StepMind Web** para la asignatura de **Ingeniería Web 1 (UAX)**. Los prompts han sido redactados de forma clara para documentar el proceso iterativo de toma de decisiones, corrección de errores y control de calidad asistido por IA.
+
+---
+
+## Fase 1 — Análisis del producto original y exploración visual inicial
+
+### Prompt 1 · Exploración de StepMind y primeras 4 propuestas creativas
+> **Prompt:** «Antes de empezar a codificar nada en `stepmind-web`, revisa el proyecto principal **StepMind** para conocer su identidad visual, sus mundos y su propuesta de valor. Como esta web será la página de acceso y venta de la app, prepara 4 propuestas creativas de diseño de landing page con enfoque comercial, efecto parallax narrativo al hacer scroll (contando una historia al ser un juego), bloque de productos/planes y botones limpios sin bordes pesados.»
+>
+> **Resultado y decisión:** Se analizaron el catálogo de 9 mundos 3D, los planes familiares y los requisitos de `RUBRICA.md`. Se generaron 4 prototipos interactivos iniciales (*El Despegue del Cohete*, *El Libro Mágico*, *Arcade Cósmico* y *El Mapa del Tesoro*). Tras revisarlos, se descartaron por resultar demasiado genéricos y depender de iconos simples en lugar de los assets 3D reales del proyecto.
+
+---
+
+## Fase 2 — Auditoría e instalación de *skills* de diseño profesional
+
+### Prompt 2 · Evaluación de repositorios de *skills* de diseño para agentes de IA
+> **Prompt:** «Ninguno de los 4 bocetos iniciales termina de convencerme. Evalúa estos cinco repositorios de *skills* de diseño (`vercel-labs/agent-skills`, `pbakaus/impeccable`, `elayadesign/ai-design-skills`, `ConardLi/garden-skills` y `nextlevelbuilder/ui-ux-pro-max-skill`) y dime cuáles aportan valor real para elevar el nivel visual de nuestra landing sin generar reglas contradictorias.»
+>
+> **Resultado y decisión:** Se seleccionó el combo óptimo para HTML5/CSS3/JS vanilla: `ui-ux-pro-max-skill` (sistema de diseño y UX), `landing-page-design` de `elayadesign` (estructura y conversión) e `impeccable` (dirección de arte y eliminación de patrones genéricos de IA). Se decidió reservar `garden-skills` para el proyecto de generación de vídeo y descartar `vercel-labs` por estar centrado en React/Next.js.
+
+### Prompt 3 · Estrategia de instalación (global vs. proyecto) y compatibilidad multi-herramienta
+> **Prompt:** «Antes de instalar nada, indícame si conviene instalar las *skills* de diseño a nivel de proyecto o a nivel global para reutilizarlas en otros proyectos sin ensuciar el repositorio universitario, y enlaza también el acceso para OpenCode 2.»
+>
+> **Resultado y decisión:** Se instalaron las 3 *skills* de diseño de forma global (`~/.agents/skills/` enlazadas mediante symlinks en `~/.gemini/config/skills/` y `~/.config/opencode/skills/`), evitando añadir archivos ajenos a la entrega final de `stepmind-web`.
+
+---
+
+## Fase 3 — Rediseño desde cero con assets 3D reales y definición de la fusión A + C
+
+### Prompt 4 · Cuatro nuevas direcciones visuales desde cero aplicando las *skills*
+> **Prompt:** «Empezando de cero y aplicando las *skills* recién instaladas, genera 4 nuevas variantes de landing para StepMind evitando clichés de plantillas genéricas y utilizando los assets 3D reales del proyecto.»
+>
+> **Resultado y decisión:** Se crearon 4 direcciones editoriales (*Cine Diorama*, *Museo de Juguetes 3D*, *Observatorio Nocturno 3D* y *Revista Split-Screen*). Se eligió fusionar **Propuesta A (Cine Diorama)** y **Propuesta C (Observatorio Nocturno)**.
+
+### Prompt 5 · Definición del *scrollytelling* de la fusión A + C
+> **Prompt:** «Fusiona el fondo espacial 3D de la Propuesta C con la narrativa de cortinas de la Propuesta A. En el Hero, bloquea la pantalla mientras los 9 mundos 3D desfilan al hacer scroll; después, que el cohete 3D nos acompañe por cada uno de los 9 mundos explicando sus juegos con imágenes representativas alternando izquierda y derecha, manteniendo el planeta 3D fijo a un lado sobre fondo transparente y el cielo siempre tocando la parte baja de la pantalla. Al terminar los mundos, que suba la sección clara estilo A con métricas, historia pedagógica, Panel de Padres, planes, reseñas y acceso/contacto.»
+>
+> **Resultado y decisión:** Se acordó una estrategia **híbrida de 3D** (renders `.webp` ligeros en el Hero + carga bajo demanda de los modelos `.glb` reales con `<model-viewer>` al entrar en cada mundo) y la integración completa de los formularios requeridos en la rúbrica UAX.
+
+---
+
+## Fase 4 — Refinamiento del Hero interactivo, prueba en PNG y primera maquetación
+
+### Prompt 6 · Físicas detalladas del Hero a pantalla completa
+> **Prompt:** «Para el Hero a pantalla completa quiero: fila de los 9 mundos 3D que entren desde abajo y queden flotando; avance al hacer scroll vertical hacia abajo con inercia suave; el mundo central se agranda y queda nítido mientras los laterales se encogen y desenfocan; parallax de ratón donde los mundos más lejanos se muevan más que los cercanos; giro sutil del planeta central al pasar el ratón por encima (sin hacer un 360°); fondo con nubes en distintos planos de profundidad (grandes delante, pequeñas y difuminadas detrás); botón CTA visible para entrar a jugar gratis y solo una frase corta abajo indicando hacer scroll.»
+>
+> **Resultado y decisión:** Se ajustó el comportamiento para garantizar que el scroll vertical funcione de forma 100 % nativa tanto en móvil como en escritorio sin bloquear al usuario, y se generó una captura completa en PNG (`1440×5200`) para validar la jerarquía visual antes de maquetar.
+
+### Prompt 7 · Creación de la primera maquetación estática aislada (`maquetacion/`)
+> **Prompt:** «Con el diseño validado, genera la primera maquetación en una carpeta aparte (`maquetacion/`) usando solo HTML5, CSS3 y JavaScript vanilla (sin PHP todavía). Que cada mundo aparezca en modo parallax ocupando la pantalla al desvanecerse el Hero, con el planeta 3D flotando mientras lees y el cohete 3D acompañándonos durante todo el recorrido. Levanta un servidor local en un puerto libre para probarlo en PC y móvil.»
+>
+> **Resultado y decisión:** Se creó `maquetacion/` con HTML5 semántico, CSS3 modular, carga híbrida de `.glb` y servidor local en el puerto `8090` (al estar el `8080` ocupado por Docker).
+
+---
+
+## Fase 5 — Correcciones tras pruebas reales en navegador (PC y móvil)
+
+### Prompt 8 · Corrección visual de nubes, fondo, separación de mundos, catálogo completo de juegos y salida lateral
+> **Prompt:** «Tras probar la maquetación en directo, aplica estas mejoras:
+> 1. **Nubes delanteras:** deben quedarse siempre en primera capa en la parte baja de la pantalla, moviéndose sutilmente de lado a lado sin subir nunca al hacer scroll.
+> 2. **Franja negra inferior:** corrige el desplazamiento vertical del fondo galáctico para que cubra siempre el 100 % de la pantalla sin mostrar cortes negros abajo.
+> 3. **Luminosidad y contraste entre secciones:** da un poco más de luz al Hero principal y añade un fondo translúcido un poco más opaco con sombra a cada mundo en la descripción para que se distinga claramente el corte entre un mundo y el siguiente.
+> 4. **Juegos desglosados uno a uno:** no agrupes juegos; explica cada juego de cada mundo de forma individual indicando qué hace y cuál es su propósito pedagógico.
+> 5. **Transición parallax lateral reversible en los mundos:** al hacer scroll hacia abajo saliendo de un mundo, en lugar de subir de forma convencional, el planeta 3D debe desplazarse hacia su lado difuminándose y el bloque de texto hacia el lado contrario; al hacer scroll hacia arriba, el efecto se invierte exactamente igual.
+> 6. **Historial de prompts:** crea y mantén actualizado este documento en `docs/HISTORIAL_PROMPTS.md` para integrarlo en la documentación final de la asignatura.»
+>
+> **Resultado y decisión:** Se corrigió el fondo fijo para eliminar la franja negra, se separaron las nubes frontales a una capa fija inferior con movimiento lateral suave, se incorporaron paneles translúcidos con sombra diferenciada por mundo, se desglosaron los juegos individuales de los 9 mundos y se programó la transición parallax lateral reversible (scroll abajo/arriba).
+
+### Prompt 9 · Optimización de rendimiento (60 fps), dirección del parallax, fondo *full-width* sutil y responsive
+> **Prompt:** «La maquetación iba muy lenta al hacer scroll; diagnostica la causa y optimízala. Además: invierte la lógica de entrada/salida para que el mundo nuevo entre unido desde abajo y sea únicamente el mundo saliente el que se separe hacia los lados al desaparecer; cambia el fondo de cada mundo a *full-width* y *full-height* con una transparencia muy sutil para ganar espacio de contenido; pule el diseño responsive para tablet y móvil y revisa la IP de red local para probar desde el teléfono.»
+>
+> **Resultado y decisión:** Se identificaron tres cuellos de botella en GPU (`backdrop-filter: blur(14px)` en los 9 paneles, `filter: blur()` animado fotograma a fotograma y hasta 9 contextos WebGL `<model-viewer>` activos a la vez). Se eliminaron los `blur` dinámicos en scroll, se limitó el 3D WebGL a un **único `<model-viewer>` activo** en el mundo visible (volviendo a WebP fuera de pantalla), se amplió cada mundo a *full-width/full-height* con lavado translúcido sutil, se ajustó la separación lateral solo para el mundo saliente y se añadió adaptación específica para tablet (`≤ 1024 px`) y móvil (`≤ 640 px`).
+
+### Prompt 10 · Rediseño de fluidez (carga diferida por mundo), planetas del Hero más grandes y salida fija dividida
+> **Prompt:** «Todavía noto lentitud al hacer scroll. Revisa qué la causa y haz que las secciones de los mundos se vayan cargando dinámicamente a medida que el usuario llega a ellas. Además: haz los planetas del Hero bastante más grandes para que tengan presencia real; y corrige el comportamiento de los mundos para que la sección quede fija en pantalla mientras solo sube el texto de los juegos, y al terminar el texto se abra hacia los lados difuminándose en el sitio, apareciendo el siguiente mundo desde abajo justo al 50 % del difuminado.»
+>
+> **Resultado y decisión:** Se eliminaron todos los `filter: drop-shadow()`, `mix-blend-mode: screen` y la carga automática de WebGL `.glb` durante el scroll (que congelaba el hilo principal al compilar *shaders* cada vez que entraba un mundo); ahora el 3D `.glb` se activa bajo clic («Girar en 3D») y cada mundo se hidrata dinámicamente en el DOM con `IntersectionObserver` solo al acercarse. Se ampliaron los planetas del Hero a 370 px (hasta ~460 px en el centro) y se implementó el sistema de pistas fijas (`sticky`) con scroll interno de juegos y apertura lateral solapada al 50 % del difuminado.
+
+### Prompt 11 · Arquitectura de cortinas superpuestas (*stacked parallax*) entre mundos
+> **Prompt:** «Las secciones de los mundos no deben ir simplemente una detrás de otra, sino sobreponerse unas sobre otras con efecto parallax de cortina (como sube la sección final de Padres sobre el último mundo y como en la Propuesta A).»
+>
+> **Resultado y decisión:** Se asignó `z-index` ascendente (`11` a `19`, más `35` para la cortina de Padres) y solapamiento vertical controlado (`margin-top` negativo) para que cada nuevo mundo suba desde abajo **por encima** del mundo anterior mientras el saliente se abre suavemente hacia los lados y se desvanece por detrás.
+
+### Prompt 12 · Virtualización real (desmontaje de secciones salientes) y eliminación de huecos laterales
+> **Prompt:** «Al entrar la siguiente sección sigue viéndose el fondo de la sección anterior con unos huecos laterales; en cuanto una sección termine de desvanecerse, elimínala por completo (fondo, textos y nodos) para ahorrar GPU y que la página no se haga más pesada al bajar.»
+>
+> **Resultado y decisión:** Se eliminó el `scale()` sobre `.world-stage` (que provocaba los huecos laterales), se aplicó desvanecimiento total de la sección saliente (incluido su fondo) y se implementó **virtualización real del DOM**: tanto el Hero (al desvanecerse) como cada mundo (al llegar al 99 % de salida o salir del viewport) se desmontan completamente (`unmountWorldTrack`), liberando 100 % de memoria y GPU, y se vuelven a montar instantáneamente si el usuario hace scroll hacia arriba.
+
+### Prompt 13 · Centrado vertical equilibrado en mundos cortos e identidad de marca en el Hero sin menú invasivo
+> **Prompt:** «En los mundos con menos juegos sobra mucho espacio vacío abajo porque el bloque se pega arriba; céntralo verticalmente con el mismo aire arriba y abajo (creciendo hacia arriba solo cuando haya más juegos). Además, en el Hero falta el nombre y propuesta de StepMind para que quien entra entienda al instante qué está viendo: oculta la barra de menú completa hasta llegar a la descripción de los mundos y deja solo acciones rápidas (Planes e Iniciar sesión) arriba a la derecha mientras estás en el Hero.»
+>
+> **Resultado y decisión:** Se ajustó `.world-content` con `align-self: center` y `.games-viewport` con `flex: 0 1 auto` (aplicando máscara de scroll solo cuando existe desbordamiento real), equilibrando visualmente los mundos de 2 y 4 juegos. En el Hero se añadió el logotipo oficial centrado con una línea breve de propuesta de valor, accesos rápidos discretos arriba a la derecha (`Planes` e `Iniciar sesión`) y aparición progresiva del menú completo al entrar en el Acto 2.
+
+### Prompt 14 · Amortiguación suave entre mundos, proporciones del Hero y botón CTA totalmente sólido
+> **Prompt:** «Al hacer scroll rápido entre mundos la transición a veces entra de golpe y cuesta detenerse a leer un mundo; añade amortiguación suave para evitar trompicones. Además, haz el logo del Hero un poco más prominente, reduce ligeramente el tamaño de los planetas del Hero para que todo respire mejor y asegúrate de que el botón CTA de jugar no quede lavado ni translúcido.»
+>
+> **Resultado y decisión:** Se añadió interpolación amortiguada (*damping*) individual en cada mundo (`_smoothP` y `_smoothEnter`) junto a una meseta de lectura más cómoda (`240 vh`), suavizando cualquier gesto rápido de rueda o trackpad. En el Hero se aumentó el logo oficial (`54–76 px`), se equilibraron los planetas (`310 px` base) y se elevó `.hero-bottom` por encima de la capa de nubes frontales (`z-index: 32`) para que el botón **«Entrar a jugar gratis»** sea 100 % sólido y nítido.
+
+### Prompt 15 · Ritmo de scroll más pausado entre mundos
+> **Prompt:** «Las secciones de los mundos siguen pasando demasiado rápido al hacer scroll; aumenta el recorrido de scroll necesario para pasar de un mundo al siguiente y suaviza todavía más la entrada.»
+>
+> **Resultado y decisión:** Se amplió el recorrido vertical de cada mundo (`.world-track`) de `240 vh` a `350 vh`, se redujo la ganancia de amortiguación (`0.09` / `0.10`) y se amplió la meseta de lectura antes de iniciar la apertura lateral (`0.76 → 1.00`), logrando un ritmo mucho más pausado y fácil de controlar incluso en trackpads rápidos.
