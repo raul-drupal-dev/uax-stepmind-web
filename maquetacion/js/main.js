@@ -254,6 +254,9 @@
   const rocket = document.getElementById('rocket-companion');
   const rocket3dHost = document.getElementById('rocket-3d-host');
   const backToTopBtn = document.getElementById('back-to-top');
+  const worldPaginator = document.getElementById('world-paginator');
+  const wpNodesList = document.getElementById('wp-nodes');
+  const wpLineSolid = document.getElementById('wp-line-solid');
 
   const runway = document.getElementById('hero-runway');
   const heroSticky = document.getElementById('hero-sticky');
@@ -263,6 +266,7 @@
   const dotsWrap = document.getElementById('hero-dots');
   const journeyRoot = document.getElementById('mundos');
   const curtainA = document.getElementById('padres');
+  const siteFooter = document.querySelector('.site-footer');
 
   // -------------------------------------------------------
   // 1. BUILD HERO 9-PLANET CAROUSEL (SYMMETRICAL RISE)
@@ -740,6 +744,181 @@
   });
 
   // -------------------------------------------------------
+  // 2B. INTERACTIVE WORLD JOURNEY PAGINATOR (9 WORLDS + PADRES)
+  // -------------------------------------------------------
+  const PAGINATOR_TOTAL = N + 1; // 9 worlds + Zona de Padres
+  const wpItems = [];
+  let isJumpingToTarget = false;
+  let jumpGuardTimer = null;
+
+  function clearJumpGuard() {
+    if (jumpGuardTimer) {
+      clearTimeout(jumpGuardTimer);
+      jumpGuardTimer = null;
+    }
+    isJumpingToTarget = false;
+  }
+
+  function jumpToWorldIndex(targetIndex) {
+    if (jumpGuardTimer) clearTimeout(jumpGuardTimer);
+    isJumpingToTarget = true;
+    syncActiveWorld3D(null);
+    syncRocket3D(false);
+
+    if (targetIndex >= N) {
+      // Final destination: Zona de Padres
+      const top = Math.max(0, Math.round(curtainA.getBoundingClientRect().top + window.scrollY - 12));
+      window.scrollTo({
+        top,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    } else {
+      const track = worldTracks[targetIndex];
+      if (!track) return;
+      if (window.innerWidth <= 820 || prefersReducedMotion) {
+        track.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      } else {
+        const trackTop = track.getBoundingClientRect().top + window.scrollY;
+        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+        // Settle right in the calm reading zone of the chosen world
+        const settledY = Math.round(trackTop + scrollable * 0.48);
+        window.scrollTo({ top: settledY, behavior: 'smooth' });
+      }
+    }
+
+    jumpGuardTimer = setTimeout(clearJumpGuard, prefersReducedMotion ? 50 : 950);
+  }
+
+  if (wpNodesList) {
+    WORLDS.forEach((w, i) => {
+      const li = document.createElement('li');
+      li.className = 'wp-node-item';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wp-node-btn';
+      btn.setAttribute('aria-label', `Ir a Mundo ${i + 1}: ${w.name}`);
+
+      const img = document.createElement('img');
+      img.src = w.img;
+      img.alt = '';
+      img.decoding = 'async';
+      img.draggable = false;
+
+      const tip = document.createElement('span');
+      tip.className = 'wp-tooltip';
+      tip.setAttribute('aria-hidden', 'true');
+      tip.textContent = `${i + 1}. ${w.name}`;
+
+      btn.append(img, tip);
+      btn.addEventListener('click', () => jumpToWorldIndex(i));
+
+      li.appendChild(btn);
+      wpNodesList.appendChild(li);
+      wpItems.push({ li, btn });
+    });
+
+    // Final node: Zona de Padres
+    const parentsLi = document.createElement('li');
+    parentsLi.className = 'wp-node-item is-destination';
+
+    const parentsBtn = document.createElement('button');
+    parentsBtn.type = 'button';
+    parentsBtn.className = 'wp-node-btn wp-node-parents';
+    parentsBtn.setAttribute('aria-label', 'Ir a Zona de Padres');
+    parentsBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' +
+      '<path d="M9.5 11.8a1.9 1.9 0 0 1 2.5-1.1 1.9 1.9 0 0 1 2.5 1.1c0 1.9-2.5 3.6-2.5 3.6s-2.5-1.7-2.5-3.6z" fill="currentColor" stroke="none"/>' +
+      '</svg>';
+
+    const parentsTip = document.createElement('span');
+    parentsTip.className = 'wp-tooltip';
+    parentsTip.setAttribute('aria-hidden', 'true');
+    parentsTip.textContent = 'Zona de Padres';
+
+    parentsBtn.appendChild(parentsTip);
+    parentsBtn.addEventListener('click', () => jumpToWorldIndex(N));
+
+    parentsLi.appendChild(parentsBtn);
+    wpNodesList.appendChild(parentsLi);
+    wpItems.push({ li: parentsLi, btn: parentsBtn });
+  }
+
+  let smoothWpProgress = 0;
+  let lastWpActiveIdx = -1;
+
+  function computePaginatorTarget(vh) {
+    const sy = window.scrollY;
+    const parentsY = Math.max(0, curtainA.getBoundingClientRect().top + sy - 12);
+
+    if (window.innerWidth > 820 && !prefersReducedMotion) {
+      // Exact settled scroll positions for Worlds 1..9 + Padres (strictly monotonic)
+      const anchors = worldTracks.map((track) => {
+        const trackTop = track.getBoundingClientRect().top + sy;
+        const scrollable = Math.max(1, track.offsetHeight - vh);
+        return trackTop + scrollable * 0.48;
+      });
+      anchors.push(parentsY);
+
+      if (sy <= anchors[0]) return 0;
+      if (sy >= anchors[N]) return N;
+
+      for (let i = 0; i < N; i++) {
+        if (sy >= anchors[i] && sy <= anchors[i + 1]) {
+          const span = Math.max(1, anchors[i + 1] - anchors[i]);
+          return i + (sy - anchors[i]) / span;
+        }
+      }
+      return 0;
+    }
+
+    // Mobile / reduced motion: continuous between each track top and Padres
+    const anchors = worldTracks.map((track) => track.getBoundingClientRect().top + sy - vh * 0.25);
+    anchors.push(parentsY);
+
+    if (sy <= anchors[0]) return 0;
+    if (sy >= anchors[N]) return N;
+
+    for (let i = 0; i < N; i++) {
+      if (sy >= anchors[i] && sy <= anchors[i + 1]) {
+        const span = Math.max(1, anchors[i + 1] - anchors[i]);
+        return i + (sy - anchors[i]) / span;
+      }
+    }
+    return 0;
+  }
+
+  function updatePaginatorUI(prog) {
+    if (!wpLineSolid || wpItems.length === 0) return;
+    const clamped = Math.max(0, Math.min(PAGINATOR_TOTAL - 1, prog));
+    const ratio = clamped / (PAGINATOR_TOTAL - 1);
+    wpLineSolid.style.transform = `translateY(-50%) scaleX(${ratio.toFixed(4)})`;
+
+    const activeIndex = Math.round(clamped);
+    if (activeIndex !== lastWpActiveIdx) {
+      lastWpActiveIdx = activeIndex;
+      wpItems.forEach(({ li, btn }, idx) => {
+        const isActive = idx === activeIndex;
+        const isPassed = idx < activeIndex;
+        li.classList.toggle('is-active', isActive);
+        li.classList.toggle('is-passed', isPassed);
+        if (isActive) {
+          btn.setAttribute('aria-current', 'step');
+          if (window.innerWidth <= 820 && worldPaginator) {
+            li.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+          }
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+    }
+  }
+
+  // -------------------------------------------------------
   // 3. ULTRA-FAST 60 FPS SCROLL + PINNED WORLD + ROCKET ENGINE
   // -------------------------------------------------------
   let targetPos = 0;
@@ -806,6 +985,28 @@
       backToTopBtn.classList.toggle('on-light', curtainTop < window.innerHeight - 80);
     }
 
+    if (worldPaginator) {
+      worldPaginator.classList.toggle('shown', showTopbar);
+      worldPaginator.classList.toggle('on-light', curtainTop < window.innerHeight - 72);
+    }
+
+    // Keep floating bottom controls parked cleanly ABOVE the footer so they never overlap it
+    let footerLift = 0;
+    if (siteFooter) {
+      const footerTop = siteFooter.getBoundingClientRect().top;
+      footerLift = Math.max(0, window.innerHeight - footerTop);
+    }
+    const liftVal = `${footerLift.toFixed(1)}px`;
+    const atFooter = footerLift > 0;
+    if (worldPaginator) {
+      worldPaginator.style.setProperty('--footer-lift', liftVal);
+      worldPaginator.classList.toggle('at-footer', atFooter);
+    }
+    if (backToTopBtn) {
+      backToTopBtn.style.setProperty('--footer-lift', liftVal);
+      backToTopBtn.classList.toggle('at-footer', atFooter);
+    }
+
     if (isReturningTop && sy <= 24) {
       isReturningTop = false;
     }
@@ -824,9 +1025,10 @@
     });
   }
 
-  // Cancel fast-return guard if user manually interrupts scroll
+  // Cancel fast-return / jump guard if user manually interrupts scroll
   const cancelReturnTop = () => {
     if (isReturningTop) isReturningTop = false;
+    if (isJumpingToTarget) clearJumpGuard();
   };
   window.addEventListener('wheel', cancelReturnTop, { passive: true });
   window.addEventListener('touchstart', cancelReturnTop, { passive: true });
@@ -1100,14 +1302,21 @@
 
     // D) Global 3D Rocket Companion + Strict On-Screen 3D Sync
     const curtainTop = curtainA.getBoundingClientRect().top;
-    // Also unmount active world 3D if Curtain A covers viewport or flying smoothly back to top
-    if (curtainTop < vh * 0.18 || isReturningTop) {
+    // Also unmount active world 3D if Curtain A covers viewport or flying smoothly back to top / jumping
+    if (curtainTop < vh * 0.18 || isReturningTop || isJumpingToTarget) {
       desired3DTrack = null;
     }
     syncActiveWorld3D(desired3DTrack);
 
+    // Update Interactive World Journey Paginator dashed-to-solid path
+    if (worldPaginator && wpItems.length > 0) {
+      const wpTarget = computePaginatorTarget(vh);
+      smoothWpProgress += (wpTarget - smoothWpProgress) * (1 - Math.exp(-8.5 * dt));
+      updatePaginatorUI(smoothWpProgress);
+    }
+
     const inJourney = heroFade > 0.35 && curtainTop > vh * 0.35;
-    const rocketVisible = inJourney && !prefersReducedMotion && !isReturningTop;
+    const rocketVisible = inJourney && !prefersReducedMotion && !isReturningTop && !isJumpingToTarget;
     rocket.classList.toggle('visible', rocketVisible);
     syncRocket3D(rocketVisible);
 
@@ -1151,48 +1360,250 @@
   }
 
   // -------------------------------------------------------
-  // 5. CLIENT-SIDE FORM VALIDATION
+  // 5. INTERACTIVE TABLET VIDEO + LIVE PARENT CONSOLE SYNC
+  // -------------------------------------------------------
+  const DEMO_SCENES = [
+    {
+      videoStart: 0.0,
+      game: 'Cuentos con Retos',
+      world: 'Comprensión Lectora · Hoy',
+      prompt: 'Pasando páginas · Comprensión guiada',
+      img: 'assets/games/reading-1.jpg',
+      lucia: { time: '14s', streak: '8 / 9', sigLabel: 'Ritmo lector', sigVal: 'Estable', expert: 78, peers: 71, child: 84 },
+      mateo: { time: '11s', streak: '9 / 10', sigLabel: 'Comprensión', sigVal: 'Muy alta', expert: 80, peers: 74, child: 88 },
+    },
+    {
+      videoStart: 13.5,
+      game: 'Ajedrez Guiado',
+      world: 'Club de Juegos de Mesa · Hoy',
+      prompt: 'Estrategia en tablero · Pistas visuales',
+      img: 'assets/games/boardgames-1.jpg',
+      lucia: { time: '22s', streak: '6 / 7', sigLabel: 'Anticipación', sigVal: 'En progreso', expert: 72, peers: 66, child: 76 },
+      mateo: { time: '15s', streak: '9 / 10', sigLabel: 'Estrategia', sigVal: 'Sólida', expert: 76, peers: 70, child: 89 },
+    },
+    {
+      videoStart: 21.1,
+      game: 'Piano Mágico',
+      world: 'Música y Estudio DJ · Hoy',
+      prompt: 'Tocando notas guiadas · Tempo suave',
+      img: 'assets/games/music-1.jpg',
+      lucia: { time: '19s', streak: '12 / 14', sigLabel: 'Coordinación', sigVal: 'Fluida', expert: 75, peers: 69, child: 81 },
+      mateo: { time: '16s', streak: '14 / 15', sigLabel: 'Sentido ritmo', sigVal: 'Alto', expert: 78, peers: 72, child: 86 },
+    },
+    {
+      videoStart: 29.5,
+      game: 'Laberinto del Bosque',
+      world: 'Juegos de Lógica · Hoy',
+      prompt: 'Planificación de rutas · Pensamiento espacial',
+      img: 'assets/games/logic-1.jpg',
+      lucia: { time: '17s', streak: '7 / 8', sigLabel: 'Planificación', sigVal: 'Constante', expert: 74, peers: 68, child: 80 },
+      mateo: { time: '12s', streak: '10 / 10', sigLabel: 'Deducción', sigVal: 'Muy alta', expert: 79, peers: 73, child: 90 },
+    },
+    {
+      videoStart: 36.4,
+      game: 'Sopa de Letras',
+      world: 'Lectoescritura · Hoy',
+      prompt: 'Búsqueda de palabras · Atención visual',
+      img: 'assets/games/literacy-1.jpg',
+      lucia: { time: '13s', streak: '9 / 10', sigLabel: 'Señal b/d/p/q', sigVal: 'Estable', expert: 78, peers: 71, child: 85 },
+      mateo: { time: '10s', streak: '10 / 10', sigLabel: 'Fonética', sigVal: 'Afianzada', expert: 82, peers: 76, child: 91 },
+    },
+  ];
+
+  const tabletScreen = document.getElementById('tablet-screen');
+  const tabletVideo = document.getElementById('tablet-demo-video');
+  const tabletImg = document.getElementById('tablet-preview-img');
+  const hudGameName = document.getElementById('hud-game-name');
+  const hudGamePrompt = document.getElementById('hud-game-prompt');
+  const hudStepBtns = document.querySelectorAll('.hud-step');
+  const childBtns = document.querySelectorAll('.child-tab[data-child]');
+  const telTime = document.getElementById('tel-time');
+  const telStreak = document.getElementById('tel-streak');
+  const telSigLabel = document.getElementById('tel-signal-label');
+  const telSigVal = document.getElementById('tel-signal-val');
+  const layersWorldTag = document.getElementById('layers-world-tag');
+  const labelChildBar = document.getElementById('label-child-bar');
+  const barExpert = document.getElementById('bar-expert');
+  const barPeers = document.getElementById('bar-peers');
+  const barChild = document.getElementById('bar-child');
+  const valExpert = document.getElementById('val-expert');
+  const valPeers = document.getElementById('val-peers');
+  const valChild = document.getElementById('val-child');
+  const consoleStatus = document.getElementById('console-status');
+  const btnDemoPdf = document.getElementById('btn-demo-pdf');
+
+  let currentSceneIdx = 0;
+  let currentChild = 'lucia';
+  let sceneAutoTimer = null;
+  let videoReady = false;
+
+  function renderConsoleSync(animateImg) {
+    const scene = DEMO_SCENES[currentSceneIdx];
+    const data = scene[currentChild];
+    if (!scene || !data) return;
+
+    if (hudGameName) {
+      hudGameName.textContent = '';
+      const dot = document.createElement('span');
+      dot.className = 'hud-live-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      hudGameName.append(dot, ` Jugando ahora · ${scene.game}`);
+    }
+    if (hudGamePrompt) hudGamePrompt.textContent = scene.prompt;
+    if (!videoReady && tabletImg && tabletImg.getAttribute('src') !== scene.img) {
+      if (animateImg && tabletScreen) {
+        tabletScreen.classList.add('is-switching');
+        setTimeout(() => {
+          tabletImg.src = scene.img;
+          tabletScreen.classList.remove('is-switching');
+        }, 160);
+      } else {
+        tabletImg.src = scene.img;
+      }
+    }
+
+    hudStepBtns.forEach((btn, idx) => {
+      const on = idx === currentSceneIdx;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+
+    if (telTime) telTime.textContent = data.time;
+    if (telStreak) telStreak.textContent = data.streak;
+    if (telSigLabel) telSigLabel.textContent = data.sigLabel;
+    if (telSigVal) telSigVal.textContent = data.sigVal;
+    if (layersWorldTag) layersWorldTag.textContent = scene.world;
+    if (labelChildBar) {
+      labelChildBar.textContent = currentChild === 'lucia' ? '3. Media de Lucía' : '3. Media de Mateo';
+    }
+    if (barExpert) barExpert.style.width = `${data.expert}%`;
+    if (barPeers) barPeers.style.width = `${data.peers}%`;
+    if (barChild) barChild.style.width = `${data.child}%`;
+    if (valExpert) valExpert.textContent = `${data.expert}%`;
+    if (valPeers) valPeers.textContent = `${data.peers}%`;
+    if (valChild) valChild.textContent = `${data.child}%`;
+  }
+
+  function startSceneAutoCycle() {
+    if (prefersReducedMotion || videoReady) return;
+    if (sceneAutoTimer) clearInterval(sceneAutoTimer);
+    sceneAutoTimer = setInterval(() => {
+      currentSceneIdx = (currentSceneIdx + 1) % DEMO_SCENES.length;
+      renderConsoleSync(true);
+    }, 4500);
+  }
+
+  function updateChapterProgress() {
+    if (!videoReady || !tabletVideo) return;
+    const totalDur = tabletVideo.duration || 45.72;
+    const t = tabletVideo.currentTime || 0;
+
+    let active = 0;
+    for (let i = DEMO_SCENES.length - 1; i >= 0; i--) {
+      if (t >= DEMO_SCENES[i].videoStart) {
+        active = i;
+        break;
+      }
+    }
+
+    if (active !== currentSceneIdx) {
+      currentSceneIdx = active;
+      renderConsoleSync(false);
+    }
+
+    hudStepBtns.forEach((btn, idx) => {
+      const start = DEMO_SCENES[idx].videoStart;
+      const end = idx < DEMO_SCENES.length - 1 ? DEMO_SCENES[idx + 1].videoStart : totalDur;
+      let p = 0;
+      if (idx === active) {
+        p = clamp01((t - start) / Math.max(0.1, end - start));
+      }
+      btn.style.setProperty('--prog', p.toFixed(4));
+    });
+
+    if (!tabletVideo.paused && !tabletVideo.ended) {
+      requestAnimationFrame(updateChapterProgress);
+    }
+  }
+
+  if (tabletVideo && tabletScreen) {
+    const activateVideo = () => {
+      videoReady = true;
+      if (sceneAutoTimer) {
+        clearInterval(sceneAutoTimer);
+        sceneAutoTimer = null;
+      }
+      tabletScreen.classList.add('has-video');
+      if (prefersReducedMotion) {
+        tabletVideo.pause();
+      } else {
+        tabletVideo.play().then(() => requestAnimationFrame(updateChapterProgress)).catch(() => {});
+      }
+    };
+
+    if (tabletVideo.readyState >= 2) {
+      activateVideo();
+    } else {
+      tabletVideo.addEventListener('loadeddata', activateVideo, { once: true });
+    }
+
+    tabletVideo.addEventListener('play', () => requestAnimationFrame(updateChapterProgress));
+    tabletVideo.addEventListener('timeupdate', updateChapterProgress);
+  }
+
+  hudStepBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentSceneIdx = Number(btn.dataset.step) || 0;
+      if (videoReady && tabletVideo) {
+        tabletVideo.currentTime = DEMO_SCENES[currentSceneIdx].videoStart + 0.05;
+        if (!prefersReducedMotion) tabletVideo.play().catch(() => {});
+      } else {
+        startSceneAutoCycle();
+      }
+      renderConsoleSync(true);
+    });
+  });
+
+  childBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentChild = btn.dataset.child === 'mateo' ? 'mateo' : 'lucia';
+      childBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      renderConsoleSync(false);
+    });
+  });
+
+  if (btnDemoPdf && consoleStatus) {
+    btnDemoPdf.addEventListener('click', () => {
+      const childName = currentChild === 'lucia' ? 'Lucía' : 'Mateo';
+      consoleStatus.textContent = `Informe PDF de ${childName} listo para imprimir desde el Panel de Padres.`;
+    });
+  }
+
+  renderConsoleSync(false);
+  startSceneAutoCycle();
+
+  // OAuth Google / Apple preview feedback
+  const oauthStatus = document.getElementById('oauth-status');
+  document.querySelectorAll('.btn-oauth[data-provider]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (oauthStatus) {
+        oauthStatus.textContent = `Acceso con ${btn.dataset.provider} listo para conectar al flujo de inicio de sesión.`;
+      }
+    });
+  });
+
+  // -------------------------------------------------------
+  // 6. CLIENT-SIDE FORM VALIDATION (CONTACT / DEMO)
   // -------------------------------------------------------
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const strongPassRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{10,}$/;
 
   function setError(id, msg) {
     const el = document.getElementById(id);
     if (el) el.textContent = msg;
-  }
-
-  const regForm = document.getElementById('register-form');
-  if (regForm) {
-    regForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = regForm.elements.name.value.trim();
-      const email = regForm.elements.email.value.trim();
-      const pass = regForm.elements.password.value;
-      const status = document.getElementById('reg-status');
-
-      let ok = true;
-      setError('err-reg-name', '');
-      setError('err-reg-email', '');
-      setError('err-reg-password', '');
-      status.textContent = '';
-
-      if (name.length < 2) {
-        setError('err-reg-name', 'Escribe un nombre válido (mínimo 2 letras).');
-        ok = false;
-      }
-      if (!emailRegex.test(email)) {
-        setError('err-reg-email', 'Introduce un correo electrónico válido.');
-        ok = false;
-      }
-      if (!strongPassRegex.test(pass)) {
-        setError('err-reg-password', 'Usa al menos 10 caracteres con mayúscula, minúscula, número y símbolo.');
-        ok = false;
-      }
-      if (ok) {
-        status.textContent = 'Validación correcta (maquetación lista para conectar a /api/register.php).';
-        regForm.reset();
-      }
-    });
   }
 
   const cntForm = document.getElementById('contacto');
@@ -1223,7 +1634,7 @@
         ok = false;
       }
       if (ok) {
-        status.textContent = 'Mensaje validado (maquetación lista para conectar a /api/contact.php).';
+        status.textContent = 'Consulta validada (maquetación lista para conectar a /api/contact.php).';
         cntForm.reset();
       }
     });

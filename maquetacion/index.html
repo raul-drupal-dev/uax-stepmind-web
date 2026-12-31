@@ -14,9 +14,9 @@
     href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=3" />
-  <script src="js/model-viewer-config.js?v=3"></script>
-  <script src="js/main.js?v=3" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=10" />
+  <script src="js/model-viewer-config.js?v=10"></script>
+  <script src="js/main.js?v=10" defer></script>
 </head>
 <body>
   <!-- Persistent Galaxy Sky + Back/Mid Clouds (100% GPU lightweight) -->
@@ -60,6 +60,19 @@
     </svg>
     <span>Arriba</span>
   </button>
+
+  <!-- Interactive World Journey Paginator (9 worlds + Zona de Padres) -->
+  <nav
+    class="world-paginator"
+    id="world-paginator"
+    aria-label="Recorrido interactivo de mundos"
+  >
+    <div class="wp-track">
+      <div class="wp-line wp-line-dashed" aria-hidden="true"></div>
+      <div class="wp-line wp-line-solid" id="wp-line-solid" aria-hidden="true"></div>
+      <ol class="wp-nodes" id="wp-nodes"></ol>
+    </div>
+  </nav>
 
   <!-- Minimal Floating Quick Actions ONLY while in Hero (hidden once full topbar appears) -->
   <div class="hero-quick-bar" id="hero-quick-bar">
@@ -134,63 +147,193 @@
     </div>
 
     <!-- =====================================================
-         ACT 3: LIGHT CURTAIN STYLE A (Parents, Plans, Forms)
+         ACT 3: LIGHT CURTAIN STYLE A — VARIANTE A
+         (Parents Live Console + Tablet, Professionals, Plans,
+          Family Speech Bubbles, Google/Apple Login & Contact)
          ===================================================== -->
     <section class="curtain-a" id="padres">
       <div class="a-inner">
-        <div class="ped-grid">
-          <div>
-            <h2>Tranquilidad pedagógica pensada para casa y escuela.</h2>
-            <p class="a-lead">Un Panel de Padres protegido con PIN muestra precisión diaria por mundo, alertas lúdicas de lectura e informes descargables con privacidad RGPD.</p>
-            <div class="ped-list">
-              <div class="ped-row">
+        <!-- 1. PARENTS SUMMARY + LIVE TABLET / CONSOLE DIORAMA -->
+        <div class="parents-split">
+          <div class="parents-copy">
+            <span class="a-eyebrow">Zona de Padres · Control y tranquilidad</span>
+            <h2>Observa cómo aprende, sin sentarte encima.</h2>
+            <p class="a-lead">Cada juego ha sido seleccionado y adaptado por edad y nivel por expertos. Desde tu Panel de Padres protegido con PIN acompañas a todos tus hijos en tiempo real.</p>
+
+            <div class="ped-grid-4">
+              <article class="ped-card">
                 <div class="ped-ico" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </div>
-                <div>
-                  <strong>Privacidad local por defecto</strong>
-                  <span>Informes generados en local sin enviar el nombre ni datos identificativos del menor.</span>
-                </div>
-              </div>
-              <div class="ped-row">
+                <strong>Panel con PIN y varios niños</strong>
+                <p>Acceso exclusivo para padres, perfiles independientes por hijo y límite de tiempo programable.</p>
+              </article>
+
+              <article class="ped-card">
                 <div class="ped-ico" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
                 </div>
-                <div>
-                  <strong>Modo Lectura Adaptada y seguimiento preventivo</strong>
-                  <span>Tipografía optimizada y observación lúdica de letras espejo (b/d/p/q) lista para compartir con docentes o logopedas (no sustituye diagnóstico clínico).</span>
+                <strong>En directo y 3 capas de lectura</strong>
+                <p>Mira a qué juega en remoto, tiempos y errores, con resumen frente al rango experto, su edad y su media.</p>
+              </article>
+
+              <article class="ped-card">
+                <div class="ped-ico" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                 </div>
-              </div>
+                <strong>Adaptabilidad para dislexia</strong>
+                <p>Tipografía y lectura amigable junto a alertas tempranas en lectura, ritmo o cálculo.</p>
+              </article>
+
+              <article class="ped-card">
+                <div class="ped-ico" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                </div>
+                <strong>PDF imprimible y equipo StepMind</strong>
+                <p>Exporta informes para su especialista y cuenta con apoyo de profesionales de StepMind.</p>
+              </article>
+            </div>
+
+            <div class="disclaimer-box" role="note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <p><strong>Aviso orientativo:</strong> los motores de detección muestran únicamente recomendaciones y señales educativas; <strong>no constituyen un diagnóstico</strong> ni sustituyen la valoración de un profesional.</p>
+            </div>
+
+            <div class="parents-cta-row">
+              <a href="#contacto" class="btn-dark" id="btn-parents-guide">Ver guía completa para padres →</a>
+              <span class="device-pill">Optimizado para Tablet y PC · 0 anuncios</span>
             </div>
           </div>
 
-          <div class="metrics-box" aria-label="Resumen de StepMind">
-            <div class="m-item"><strong>9</strong><span>Mundos 3D interactivos</span></div>
-            <div class="m-item"><strong>25+</strong><span>Juegos adaptativos</span></div>
-            <div class="m-item"><strong>0</strong><span>Anuncios ni distracciones</span></div>
-            <div class="m-item"><strong>3</strong><span>Idiomas con voz oficial</span></div>
+          <!-- Right Column: Tablet Mockup (Ready for real gameplay video) + Live Parent Console -->
+          <div class="diorama-col">
+            <div class="tablet-mockup" aria-label="Vista interior del juego en tablet">
+              <span class="tablet-camera" aria-hidden="true"></span>
+              <div class="tablet-screen" id="tablet-screen">
+                <!-- Real gameplay video (edited from juego-stepmind.mov) -->
+                <video
+                  class="tablet-video"
+                  id="tablet-demo-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster="assets/games/reading-1.jpg"
+                  aria-label="Sesión real de juego en StepMind"
+                >
+                  <source src="assets/studio/stepmind-demo-tablet.mp4?v=2" type="video/mp4" />
+                </video>
+
+                <!-- Fallback preview image if video cannot play -->
+                <img
+                  src="assets/games/reading-1.jpg"
+                  alt="Interior del juego en StepMind"
+                  class="tablet-preview-img"
+                  id="tablet-preview-img"
+                  decoding="async"
+                />
+
+                <div class="hud-steps" id="hud-game-steps" role="tablist" aria-label="Escenas de la sesión en tablet">
+                  <button type="button" class="hud-step active" data-step="0" role="tab" aria-selected="true"><span>Cuentos</span></button>
+                  <button type="button" class="hud-step" data-step="1" role="tab" aria-selected="false"><span>Ajedrez</span></button>
+                  <button type="button" class="hud-step" data-step="2" role="tab" aria-selected="false"><span>Piano</span></button>
+                  <button type="button" class="hud-step" data-step="3" role="tab" aria-selected="false"><span>Laberinto</span></button>
+                  <button type="button" class="hud-step" data-step="4" role="tab" aria-selected="false"><span>Sopa</span></button>
+                </div>
+              </div>
+              <span class="tablet-homebar" aria-hidden="true"></span>
+            </div>
+
+            <div class="parent-console" aria-label="Vista previa del Panel de Padres en directo">
+              <div class="console-top">
+                <span class="console-badge">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Seguimiento en directo
+                </span>
+                <span class="pin-pill">Protegido con PIN · Límite 30 min</span>
+              </div>
+
+              <div class="child-switcher" role="tablist" aria-label="Perfiles infantiles">
+                <button type="button" class="child-tab active" data-child="lucia" role="tab" aria-selected="true">Lucía · 7 años</button>
+                <button type="button" class="child-tab" data-child="mateo" role="tab" aria-selected="false">Mateo · 9 años</button>
+                <span class="child-limit-note">Hasta 5 perfiles</span>
+              </div>
+
+              <div class="telemetry-strip">
+                <div class="t-box">
+                  <span>Tiempo pantalla</span>
+                  <strong id="tel-time">14s</strong>
+                </div>
+                <div class="t-box">
+                  <span>Aciertos racha</span>
+                  <strong class="gold" id="tel-streak">8 / 9</strong>
+                </div>
+                <div class="t-box">
+                  <span id="tel-signal-label">Ritmo lector</span>
+                  <strong id="tel-signal-val">Estable</strong>
+                </div>
+              </div>
+
+              <div class="layers-box">
+                <div class="layers-head">
+                  <strong>Resumen del juego · 3 capas</strong>
+                  <span id="layers-world-tag">Comprensión Lectora · Hoy</span>
+                </div>
+                <div class="layer-row">
+                  <span>1. Rango experto</span>
+                  <div class="bar-track"><div class="bar-fill expert" id="bar-expert" style="width: 78%;"></div></div>
+                  <strong id="val-expert">78%</strong>
+                </div>
+                <div class="layer-row">
+                  <span>2. Media de su edad</span>
+                  <div class="bar-track"><div class="bar-fill peers" id="bar-peers" style="width: 71%;"></div></div>
+                  <strong id="val-peers">71%</strong>
+                </div>
+                <div class="layer-row">
+                  <span id="label-child-bar">3. Media de Lucía</span>
+                  <div class="bar-track"><div class="bar-fill child" id="bar-child" style="width: 84%;"></div></div>
+                  <strong id="val-child">84%</strong>
+                </div>
+              </div>
+
+              <div class="console-foot">
+                <span id="console-status">Datos privados en tu cuenta familiar</span>
+                <button type="button" class="pdf-btn" id="btn-demo-pdf">Exportar PDF imprimible</button>
+              </div>
+            </div>
           </div>
         </div>
 
+        <!-- 2. DEDICATED PROFESSIONALS BANNER -->
+        <aside class="pro-banner" aria-label="Espacio para docentes y logopedas">
+          <div>
+            <h3>¿Eres docente, logopeda o formador?</h3>
+            <p>Preparamos un espacio dedicado para colegios y especialistas: panel multialumno, informes imprimibles y personalización de ejercicios por objetivo pedagógico.</p>
+          </div>
+          <a href="#contacto" class="btn-gold">Espacio profesionales →</a>
+        </aside>
+
+        <!-- 3. PLANS -->
         <div id="planes">
           <h2>Planes claros para empezar hoy sin compromiso.</h2>
-          <p class="a-lead">Empieza gratis ahora y desbloquea toda la galaxia cuando quieras.</p>
+          <p class="a-lead">Empieza gratis y activa el seguimiento avanzado para toda la familia cuando quieras.</p>
 
           <div class="offer-pro">
             <div>
               <h3>StepMind Familia Pro</h3>
-              <p>Los 9 mundos 3D completos, hasta 5 perfiles infantiles, cuentos e informe semanal IA opcional bajo consentimiento RGPD y hasta 50 mundos guardados en Bloques 3D.</p>
+              <p>Los 9 mundos 3D completos, varios perfiles infantiles, seguimiento en directo con 3 capas, informes PDF imprimibles y modo dislexia.</p>
               <div class="pro-tags">
                 <span>14 días gratis</span>
                 <span>Hasta 5 perfiles</span>
-                <span>Voces oficiales</span>
-                <span>Modo lectura adaptada</span>
+                <span>Seguimiento en directo</span>
+                <span>PDF imprimible</span>
               </div>
             </div>
             <div class="pro-price-col">
               <div class="pro-num">6,90€</div>
               <div class="pro-sub">al mes · o 59€ al año</div>
-              <a href="#acceso" class="btn-orange btn-full">Activar prueba gratis</a>
+              <a href="#acceso" class="btn-orange btn-full">Empezar prueba gratis</a>
             </div>
           </div>
 
@@ -198,85 +341,92 @@
             <div class="sub-card">
               <div>
                 <h4>Familia Gratis · 0€</h4>
-                <p>Mundos esenciales, 2 perfiles infantiles e informes locales ilimitados.</p>
+                <p>Mundos esenciales, 2 perfiles infantiles y progreso seguro sin anuncios.</p>
               </div>
               <a href="#acceso" class="btn-sand">Entrar gratis</a>
             </div>
             <div class="sub-card">
               <div>
                 <h4>Colegios y Logopedas</h4>
-                <p>Panel multialumno, seguimiento lector y exportación PDF pedagógica.</p>
+                <p>Panel multialumno, seguimiento personalizado y exportación PDF pedagógica.</p>
               </div>
               <a href="#contacto" class="btn-sand">Pedir demo</a>
             </div>
           </div>
         </div>
 
+        <!-- 4. FAMILY TESTIMONIALS WITH PORTRAIT + SPEECH BUBBLE -->
         <div aria-labelledby="reviews-heading">
           <h2 id="reviews-heading">Lo que cuentan las familias que ya juegan.</h2>
-          <p class="a-lead">Opiniones reales de madres, padres y docentes que acompañan el progreso diario con StepMind.</p>
-          <div class="reviews-grid" id="reviews-list">
-            <blockquote class="rev">
-              <p>"Mi hija de 7 años pide jugar a la Tiendita y al Piano antes de cenar. Ver su precisión semanal sin tener que vigilar anuncios no tiene precio."</p>
-              <footer>Laura M. · Madre de dos niños (7 y 9 años)</footer>
-            </blockquote>
-            <blockquote class="rev">
-              <p>"El Modo Lectura Adaptada y el informe de letras espejo nos ayudaron muchísimo para comentarlo con su tutora del colegio."</p>
-              <footer>Carlos R. · Padre y orientador escolar</footer>
-            </blockquote>
+          <p class="a-lead">Madres, padres y orientadores que acompañan el progreso diario desde casa.</p>
+
+          <div class="reviews-bubbles" id="reviews-list">
+            <article class="bubble-item">
+              <img src="assets/studio/parent-laura.jpg" alt="Retrato de Laura M." class="parent-avatar" loading="lazy" decoding="async" />
+              <blockquote class="speech-bubble">
+                <p>«Mi hija de 7 años pide jugar a la Tiendita antes de cenar. Poder seguir su partida desde mi móvil sin estar encima y con límite de tiempo me da muchísima paz.»</p>
+                <footer>Laura M. · <span>Madre de dos niños (7 y 9 años)</span></footer>
+              </blockquote>
+            </article>
+
+            <article class="bubble-item">
+              <img src="assets/studio/parent-carlos.jpg" alt="Retrato de Carlos R." class="parent-avatar" loading="lazy" decoding="async" />
+              <blockquote class="speech-bubble">
+                <p>«El modo dislexia y poder imprimir el PDF con la comparativa de las 3 capas nos ayudó un montón para comentarlo con su tutora del colegio.»</p>
+                <footer>Carlos R. · <span>Padre y orientador escolar</span></footer>
+              </blockquote>
+            </article>
           </div>
         </div>
 
-        <div class="forms-grid" id="acceso">
-          <form class="f-card" id="register-form" novalidate>
-            <h3>Crea tu cuenta familiar</h3>
-            <p>Accede a la Galaxia StepMind en treinta segundos.</p>
-
-            <div class="f-row">
-              <label for="reg-name">Nombre</label>
-              <input id="reg-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Marta García" />
-              <span class="field-error" id="err-reg-name" aria-live="polite"></span>
+        <!-- 5. OAUTH ENTRY (GOOGLE / APPLE) + SINGLE CONTACT FORM -->
+        <div class="bottom-grid">
+          <div class="oauth-card" id="acceso">
+            <div>
+              <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="oauth-logo" />
+              <h3>Entra a jugar en segundos.</h3>
+              <p>Sin formularios largos. Inicia sesión con tu cuenta de Google o Apple y accede directamente a la galaxia y a tu Panel de Padres.</p>
             </div>
 
-            <div class="f-row">
-              <label for="reg-email">Correo electrónico</label>
-              <input id="reg-email" name="email" type="email" required autocomplete="email" placeholder="familia@ejemplo.com" />
-              <span class="field-error" id="err-reg-email" aria-live="polite"></span>
+            <div>
+              <div class="oauth-stack">
+                <button type="button" class="btn-oauth google" data-provider="Google">
+                  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.1 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>
+                  <span>Continuar con Google</span>
+                </button>
+                <button type="button" class="btn-oauth apple" data-provider="Apple">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+                  <span>Continuar con Apple</span>
+                </button>
+              </div>
+              <p class="oauth-status" id="oauth-status" role="status" aria-live="polite"></p>
+              <p class="oauth-note">Optimizado para Tablet y PC · Acceso seguro RGPD · Sin anuncios</p>
             </div>
-
-            <div class="f-row">
-              <label for="reg-password">Contraseña segura</label>
-              <input id="reg-password" name="password" type="password" required minlength="10" autocomplete="new-password" placeholder="Mínimo 10 caracteres, mayúscula, número y símbolo" />
-              <span class="field-error" id="err-reg-password" aria-live="polite"></span>
-            </div>
-
-            <button type="submit" class="btn-orange btn-full">Crear cuenta gratis</button>
-            <p class="form-status" id="reg-status" role="status" aria-live="polite"></p>
-          </form>
+          </div>
 
           <form class="f-card sand" id="contacto" novalidate>
-            <h3>¿Dudas o demo para colegios?</h3>
-            <p>Escríbenos y te respondemos en menos de 24 horas.</p>
+            <h3>¿Dudas o demo para colegios y logopedas?</h3>
+            <p>Escríbenos y nuestro equipo te responde en menos de 24 horas.</p>
 
             <div class="f-row">
               <label for="cnt-name">Nombre o centro</label>
-              <input id="cnt-name" name="name" type="text" required minlength="2" placeholder="Colegio San Martín" />
+              <input id="cnt-name" name="name" type="text" required minlength="2" placeholder="Colegio San Martín / Marta García" />
               <span class="field-error" id="err-cnt-name" aria-live="polite"></span>
             </div>
 
             <div class="f-row">
               <label for="cnt-email">Correo electrónico</label>
-              <input id="cnt-email" name="email" type="email" required placeholder="contacto@centro.es" />
+              <input id="cnt-email" name="email" type="email" required placeholder="contacto@ejemplo.es" />
               <span class="field-error" id="err-cnt-email" aria-live="polite"></span>
             </div>
 
             <div class="f-row">
               <label for="cnt-message">Mensaje</label>
-              <textarea id="cnt-message" name="message" rows="3" required minlength="10" placeholder="Cuéntanos qué necesitas..."></textarea>
+              <textarea id="cnt-message" name="message" rows="3" required minlength="10" placeholder="Cuéntanos si eres familia, docente o logopeda y qué necesitas..."></textarea>
               <span class="field-error" id="err-cnt-message" aria-live="polite"></span>
             </div>
 
-            <button type="submit" class="btn-dark btn-full">Enviar mensaje</button>
+            <button type="submit" class="btn-dark btn-full">Enviar consulta</button>
             <p class="form-status" id="cnt-status" role="status" aria-live="polite"></p>
           </form>
         </div>

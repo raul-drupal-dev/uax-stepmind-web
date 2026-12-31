@@ -102,3 +102,27 @@ Registro cronológico y estructurado de las instrucciones (*prompts*) utilizadas
 > **Prompt:** «Las secciones de los mundos siguen pasando demasiado rápido al hacer scroll; aumenta el recorrido de scroll necesario para pasar de un mundo al siguiente y suaviza todavía más la entrada.»
 >
 > **Resultado y decisión:** Se amplió el recorrido vertical de cada mundo (`.world-track`) de `240 vh` a `350 vh`, se redujo la ganancia de amortiguación (`0.09` / `0.10`) y se amplió la meseta de lectura antes de iniciar la apertura lateral (`0.76 → 1.00`), logrando un ritmo mucho más pausado y fácil de controlar incluso en trackpads rápidos.
+
+---
+
+## Fase 6 — Navegación interactiva del recorrido y pulido de interfaz
+
+### Prompt 16 · Paginador interactivo de mundos con camino discontinuo a continuo y Zona de Padres
+> **Prompt:** «En la zona libre inferior de la descripción de los mundos, añade un paginador interactivo con las miniaturas de los 9 mundos y un camino que los conecte mediante una línea discontinua que se convierta en línea continua a medida que avanzamos, dejando marcado el mundo actual y los visitados. El paginador debe permitir saltar directamente a cualquier mundo al hacer clic e incluir la Zona de Padres como último nodo con un icono representativo.»
+>
+> **Resultado y decisión:** Se implementó `<nav class="world-paginator">` como cápsula flotante en la parte baja (con tema oscuro en los mundos y adaptación automática `.on-light` en `#padres`). Muestra las miniaturas circulares de los 9 planetas más un medallón degradado con icono SVG de escudo y corazón para la **Zona de Padres**, tooltips por nodo, interpolación continua lineal sin saltos entre la posición asentada de cada módulo (`scaleX` a 60 fps) y navegación directa con guarda temporal para no compilar mundos 3D intermedios durante el salto.
+
+### Prompt 17 · Anclaje del paginador y botón «Arriba» por encima del footer
+> **Prompt:** «Al bajar hasta el final de la página, el paginador flotante y el botón «Arriba» se superponen sobre el texto y el logo del footer. Haz que dejen de bajar cuando aparece el footer y se queden siempre entre el final del contenido y el footer.»
+>
+> **Resultado y decisión:** Se calculó dinámicamente el solapamiento del footer respecto al borde inferior de la ventana (`--footer-lift` en `updateScrollTargets()`) y se aplicó mediante `translate3d` en `.world-paginator` y `.btn-back-top` para que ambos controles se eleven suavemente justo por encima del footer. Además, se amplió el `padding-bottom` de `.curtain-a` (`128 px` en escritorio y `116 px` en móvil) para que los formularios y el footer mantengan aire visual limpio en todo momento.
+
+### Prompt 18 · Rediseño comercial de la Zona de Padres (Variante A), opiniones con globo y acceso Google/Apple
+> **Prompt:** «Amplía la Zona de Padres explicando el Panel con PIN, varios niños, seguimiento en directo con resumen en 3 capas (rango experto, media de otros niños y media propia), alertas preventivas aclarando que no son diagnóstico, PDF imprimible, modo dislexia, voces adaptativas, límite de tiempo, optimización en tablet/PC y asistencia con profesionales de StepMind. Muestra 3 variantes visuales antes de maquetar; tras elegir la Variante A, maqueta esta sección con un marco de tablet preparado para vídeo real de sesión, enlace a la futura página de profesionales, testimonios con retrato y globo de diálogo, botones de acceso con Google y Apple y un único formulario de dudas o demo.»
+>
+> **Resultado y decisión:** Se exploraron 3 variantes visuales completas en PNG (`Variante A`, `Variante B` y `Variante C`) y se implementó la **Variante A** en el Acto 3 de `maquetacion/` (`index.html`, `css/style.css` y `js/main.js`). Incluye un marco realista de tablet con ranura `<video>` preparada para la grabación real de sesión sincronizado con el Panel de Padres interactivo (selector de perfiles `Lucía / Mateo`, telemetría en vivo y gráfica animada de 3 capas), banner dedicado para docentes/logopedas, testimonios con retratos y globos de diálogo adaptativos en móvil, bloque de inicio de sesión con Google/Apple y formulario único de consulta/demo validado en cliente.
+
+### Prompt 19 · Edición y sincronización del vídeo real de sesión en tablet
+> **Prompt:** «Revisa el vídeo grabado en `maquetacion/juego-stepmind.mov`, edítalo eliminando tiempos muertos y acelerando transiciones lentas, e intégralo dentro del mockup de tablet de la Zona de Padres. Quita las menciones a voces/audios, elimina los saltos de carga de mundos 3D, retira la capa blanca y deja únicamente los botones de etapa flotando abajo a la izquierda dentro de la tablet con barra de progreso animada.»
+>
+> **Resultado y decisión:** Se analizó el vídeo original (`4 min 06 s`, `138 MB`), se recortaron tiempos muertos, saltos de carga 3D (*«Cargando el planeta…»*, cielo en blanco entre biblioteca y cuento y *«Volviendo al planeta…»*), menús intermedios y el cierre estático final, generando un bucle limpio de `45,7 s` (`3,5 MB`) en `maquetacion/assets/studio/stepmind-demo-tablet.mp4`. Se mantuvo el mockup compacto (`16:10` con encuadre inferior `object-position: center bottom` para ver las teclas del piano), se eliminó la capa blanca dejando solo los 5 botones translúcidos (`Cuentos · Ajedrez · Piano · Laberinto · Sopa`) flotando abajo a la izquierda con relleno progresivo a 60 fps (`--prog` mediante `requestAnimationFrame`), se retiraron los falsos botones no clicables y se eliminaron las referencias a voces/audios en el Acto 3.
