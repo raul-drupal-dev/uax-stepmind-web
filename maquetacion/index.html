@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StepMind — La Galaxia de Mundos Educativos 3D</title>
+  <meta
+    name="description"
+    content="StepMind combina 9 mundos educativos en 3D con juegos adaptativos de matemáticas, lectoescritura, cuentos, lógica, música, bloques e idiomas, junto a un Panel de Padres privado."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css?v=3" />
+  <script src="js/model-viewer-config.js?v=3"></script>
+  <script src="js/main.js?v=3" defer></script>
+</head>
+<body>
+  <!-- Persistent Galaxy Sky + Back/Mid Clouds (100% GPU lightweight) -->
+  <div class="sky-fixed" aria-hidden="true">
+    <div class="sky-hero-glow" id="sky-hero-glow"></div>
+    <div class="sky-texture" id="sky-texture"></div>
+    <div class="cloud-layer cloud-far" id="cl-far">
+      <img src="assets/studio/cloud-3d.webp" alt="" class="cl c-f1" decoding="async" />
+      <img src="assets/studio/cloud-3d.webp" alt="" class="cl c-f2" decoding="async" />
+      <img src="assets/studio/cloud-3d.webp" alt="" class="cl c-f3" decoding="async" />
+    </div>
+    <div class="cloud-layer cloud-mid" id="cl-mid">
+      <img src="assets/studio/cloud-3d.webp" alt="" class="cl c-m1" decoding="async" />
+      <img src="assets/studio/cloud-3d.webp" alt="" class="cl c-m2" decoding="async" />
+    </div>
+  </div>
+
+  <!-- Foreground Clouds: ALWAYS pinned to bottom in front layer, drifting side to side -->
+  <div class="cloud-front-stage" id="cl-front" aria-hidden="true">
+    <img src="assets/studio/cloud-3d.webp" alt="" class="cl-fg c-fr1" decoding="async" />
+    <img src="assets/studio/cloud-3d.webp" alt="" class="cl-fg c-fr2" decoding="async" />
+    <img src="assets/studio/cloud-3d.webp" alt="" class="cl-fg c-fr3" decoding="async" />
+  </div>
+
+  <!-- Global 3D Rocket Companion (real 3D GLB mounted only during Worlds) -->
+  <div class="rocket-companion" id="rocket-companion" aria-hidden="true">
+    <img src="assets/studio/rider-poster.webp" alt="" class="rocket-poster" decoding="async" />
+    <div class="rocket-3d-host" id="rocket-3d-host"></div>
+  </div>
+
+  <!-- Floating Back-to-Top Button (appears once leaving the Hero) -->
+  <button
+    type="button"
+    class="btn-back-top"
+    id="back-to-top"
+    aria-label="Volver arriba al inicio"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+    <span>Arriba</span>
+  </button>
+
+  <!-- Minimal Floating Quick Actions ONLY while in Hero (hidden once full topbar appears) -->
+  <div class="hero-quick-bar" id="hero-quick-bar">
+    <a href="#planes" class="btn-quick-ghost">Planes</a>
+    <a href="#acceso" class="btn-quick-login">Iniciar sesión</a>
+  </div>
+
+  <!-- Full Navigation Bar (appears smoothly when entering Act 2 Worlds) -->
+  <header class="topbar" id="topbar">
+    <a href="#inicio" class="brand-link" aria-label="StepMind Inicio">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="brand-logo" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#mundos">9 Mundos</a>
+      <a href="#padres">Padres</a>
+      <a href="#planes">Planes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-dyslexia" id="dyslexia-toggle" aria-pressed="false">
+        Aa Lectura amigable
+      </button>
+      <a href="#acceso" class="btn-nav-enter">Iniciar sesión</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- =====================================================
+         ACT 1: FULLSCREEN HERO — BIG 3D PLANETS ON VERTICAL SCROLL
+         ===================================================== -->
+    <section class="hero-runway" id="hero-runway" aria-label="Explora los 9 mundos de StepMind">
+      <div class="hero-sticky" id="hero-sticky">
+        <div class="hero-visual-layer" id="hero-visual-layer">
+          <!-- Hero Brand Identity so visitors immediately know what StepMind is -->
+          <div class="hero-brand-head">
+            <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="hero-brand-logo" />
+            <p class="hero-brand-pitch">La galaxia de 9 mundos educativos en 3D para mentes de 4 a 12 años</p>
+          </div>
+
+          <div class="center-glow" aria-hidden="true"></div>
+          <div class="carousel-stage" id="carousel-stage"></div>
+
+          <div class="hero-bottom">
+            <h1 class="hero-world-name" id="hero-world-name">Matemáticas</h1>
+            <div class="hero-dots" id="hero-dots" aria-hidden="true"></div>
+
+            <a href="#acceso" class="btn-play-hero">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20" />
+              </svg>
+              Entrar a jugar gratis
+            </a>
+
+            <p class="scroll-cue">
+              <span class="mouse-ico" aria-hidden="true"></span>
+              <span>Haz scroll para explorar los 9 mundos</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ACT 2: LAZY-HYDRATED PINNED 9-WORLD JOURNEY
+         Each world track stays pinned while text scrolls,
+         then splits outward as the next world rises at 50% fade.
+         ===================================================== -->
+    <div class="worlds-journey" id="mundos" aria-label="Recorrido por los 9 mundos educativos">
+      <!-- Populated lazily on demand by js/main.js so initial load is instant -->
+    </div>
+
+    <!-- =====================================================
+         ACT 3: LIGHT CURTAIN STYLE A (Parents, Plans, Forms)
+         ===================================================== -->
+    <section class="curtain-a" id="padres">
+      <div class="a-inner">
+        <div class="ped-grid">
+          <div>
+            <h2>Tranquilidad pedagógica pensada para casa y escuela.</h2>
+            <p class="a-lead">Un Panel de Padres protegido con PIN muestra precisión diaria por mundo, alertas lúdicas de lectura e informes descargables con privacidad RGPD.</p>
+            <div class="ped-list">
+              <div class="ped-row">
+                <div class="ped-ico" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <strong>Privacidad local por defecto</strong>
+                  <span>Informes generados en local sin enviar el nombre ni datos identificativos del menor.</span>
+                </div>
+              </div>
+              <div class="ped-row">
+                <div class="ped-ico" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <div>
+                  <strong>Modo Lectura Adaptada y seguimiento preventivo</strong>
+                  <span>Tipografía optimizada y observación lúdica de letras espejo (b/d/p/q) lista para compartir con docentes o logopedas (no sustituye diagnóstico clínico).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-box" aria-label="Resumen de StepMind">
+            <div class="m-item"><strong>9</strong><span>Mundos 3D interactivos</span></div>
+            <div class="m-item"><strong>25+</strong><span>Juegos adaptativos</span></div>
+            <div class="m-item"><strong>0</strong><span>Anuncios ni distracciones</span></div>
+            <div class="m-item"><strong>3</strong><span>Idiomas con voz oficial</span></div>
+          </div>
+        </div>
+
+        <div id="planes">
+          <h2>Planes claros para empezar hoy sin compromiso.</h2>
+          <p class="a-lead">Empieza gratis ahora y desbloquea toda la galaxia cuando quieras.</p>
+
+          <div class="offer-pro">
+            <div>
+              <h3>StepMind Familia Pro</h3>
+              <p>Los 9 mundos 3D completos, hasta 5 perfiles infantiles, cuentos e informe semanal IA opcional bajo consentimiento RGPD y hasta 50 mundos guardados en Bloques 3D.</p>
+              <div class="pro-tags">
+                <span>14 días gratis</span>
+                <span>Hasta 5 perfiles</span>
+                <span>Voces oficiales</span>
+                <span>Modo lectura adaptada</span>
+              </div>
+            </div>
+            <div class="pro-price-col">
+              <div class="pro-num">6,90€</div>
+              <div class="pro-sub">al mes · o 59€ al año</div>
+              <a href="#acceso" class="btn-orange btn-full">Activar prueba gratis</a>
+            </div>
+          </div>
+
+          <div class="offer-subs">
+            <div class="sub-card">
+              <div>
+                <h4>Familia Gratis · 0€</h4>
+                <p>Mundos esenciales, 2 perfiles infantiles e informes locales ilimitados.</p>
+              </div>
+              <a href="#acceso" class="btn-sand">Entrar gratis</a>
+            </div>
+            <div class="sub-card">
+              <div>
+                <h4>Colegios y Logopedas</h4>
+                <p>Panel multialumno, seguimiento lector y exportación PDF pedagógica.</p>
+              </div>
+              <a href="#contacto" class="btn-sand">Pedir demo</a>
+            </div>
+          </div>
+        </div>
+
+        <div aria-labelledby="reviews-heading">
+          <h2 id="reviews-heading">Lo que cuentan las familias que ya juegan.</h2>
+          <p class="a-lead">Opiniones reales de madres, padres y docentes que acompañan el progreso diario con StepMind.</p>
+          <div class="reviews-grid" id="reviews-list">
+            <blockquote class="rev">
+              <p>"Mi hija de 7 años pide jugar a la Tiendita y al Piano antes de cenar. Ver su precisión semanal sin tener que vigilar anuncios no tiene precio."</p>
+              <footer>Laura M. · Madre de dos niños (7 y 9 años)</footer>
+            </blockquote>
+            <blockquote class="rev">
+              <p>"El Modo Lectura Adaptada y el informe de letras espejo nos ayudaron muchísimo para comentarlo con su tutora del colegio."</p>
+              <footer>Carlos R. · Padre y orientador escolar</footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="forms-grid" id="acceso">
+          <form class="f-card" id="register-form" novalidate>
+            <h3>Crea tu cuenta familiar</h3>
+            <p>Accede a la Galaxia StepMind en treinta segundos.</p>
+
+            <div class="f-row">
+              <label for="reg-name">Nombre</label>
+              <input id="reg-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Marta García" />
+              <span class="field-error" id="err-reg-name" aria-live="polite"></span>
+            </div>
+
+            <div class="f-row">
+              <label for="reg-email">Correo electrónico</label>
+              <input id="reg-email" name="email" type="email" required autocomplete="email" placeholder="familia@ejemplo.com" />
+              <span class="field-error" id="err-reg-email" aria-live="polite"></span>
+            </div>
+
+            <div class="f-row">
+              <label for="reg-password">Contraseña segura</label>
+              <input id="reg-password" name="password" type="password" required minlength="10" autocomplete="new-password" placeholder="Mínimo 10 caracteres, mayúscula, número y símbolo" />
+              <span class="field-error" id="err-reg-password" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn-orange btn-full">Crear cuenta gratis</button>
+            <p class="form-status" id="reg-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <form class="f-card sand" id="contacto" novalidate>
+            <h3>¿Dudas o demo para colegios?</h3>
+            <p>Escríbenos y te respondemos en menos de 24 horas.</p>
+
+            <div class="f-row">
+              <label for="cnt-name">Nombre o centro</label>
+              <input id="cnt-name" name="name" type="text" required minlength="2" placeholder="Colegio San Martín" />
+              <span class="field-error" id="err-cnt-name" aria-live="polite"></span>
+            </div>
+
+            <div class="f-row">
+              <label for="cnt-email">Correo electrónico</label>
+              <input id="cnt-email" name="email" type="email" required placeholder="contacto@centro.es" />
+              <span class="field-error" id="err-cnt-email" aria-live="polite"></span>
+            </div>
+
+            <div class="f-row">
+              <label for="cnt-message">Mensaje</label>
+              <textarea id="cnt-message" name="message" rows="3" required minlength="10" placeholder="Cuéntanos qué necesitas..."></textarea>
+              <span class="field-error" id="err-cnt-message" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn-dark btn-full">Enviar mensaje</button>
+            <p class="form-status" id="cnt-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="footer-logo" />
+      <p>StepMind · La Galaxia de Mundos Educativos · Privacidad RGPD · Sin anuncios</p>
+    </div>
+  </footer>
+</body>
+</html>
