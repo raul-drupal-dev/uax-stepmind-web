@@ -1,0 +1,27 @@
+# Entorno y secretos
+.env
+.env.local
+.env.*.local
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docker / datos locales de BD
+docker-data/
+mysql-data/
+
+# Logs y temporales
+*.log
+logs/
+tmp/
+
+# Dependencias (si se usa composer o módulo opcional de Node.js)
+/vendor/
+node_modules/
+
+# Paquetes de entrega generados
+*.zip
+*.rar
