@@ -25,3 +25,6 @@ node_modules/
 # Paquetes de entrega generados
 *.zip
 *.rar
+
+# Grabaciones sin editar de gran tamaño
+*.mov
