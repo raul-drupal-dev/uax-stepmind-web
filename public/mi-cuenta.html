@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Cuenta — StepMind</title>
+  <meta
+    name="description"
+    content="Gestiona tu cuenta familiar o docente en StepMind, revisa tu seguridad de sesión y comparte tu reseña con otras familias."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23182357'/%3E%3Cpath d='M32 10l6.6 13.4L53.4 25.5l-10.7 10.4 2.5 14.7L32 43.7 18.8 50.6l2.5-14.7L10.6 25.5l14.8-2.1z' fill='%23F6B93B'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css?v=12" />
+  <link rel="stylesheet" href="css/pages.css?v=3" />
+  <script src="js/api.js?v=1" defer></script>
+  <script src="js/pages.js?v=4" defer></script>
+</head>
+<body class="page-sub">
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Botón flotante volver arriba -->
+  <button
+    type="button"
+    class="btn-back-top"
+    id="back-to-top"
+    aria-label="Volver arriba al inicio"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+    <span>Arriba</span>
+  </button>
+
+  <!-- Navegación principal compartida -->
+  <header class="topbar shown" id="topbar">
+    <a href="index.html" class="brand-link" aria-label="StepMind Inicio">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="brand-logo" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html#mundos">9 Mundos</a>
+      <a href="padres.html">Padres</a>
+      <a href="profesionales.html">Docentes</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-dyslexia" id="dyslexia-toggle" aria-pressed="false">
+        Aa Lectura amigable
+      </button>
+      <button type="button" class="btn-nav-gold" id="logout-btn">Cerrar sesión</button>
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label="Abrir menú de navegación"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-panel" id="mobile-nav-panel" aria-label="Menú móvil" hidden>
+    <a href="index.html#mundos">9 Mundos</a>
+    <a href="padres.html">Padres</a>
+    <a href="profesionales.html">Docentes y Profesionales</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+    <button type="button" class="mobile-dyslexia-btn" aria-pressed="false">Aa Lectura amigable</button>
+    <a href="acceso.html" class="mobile-nav-cta">Cambiar de cuenta</a>
+  </nav>
+
+  <main id="contenido">
+    <!-- =====================================================
+         HERO MI CUENTA
+         ===================================================== -->
+    <section class="sub-hero sub-hero-compact" aria-labelledby="account-hero-title">
+      <div class="sub-hero-clouds" aria-hidden="true">
+        <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-left" data-parallax="0.3" decoding="async" />
+        <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-right" data-parallax="0.4" decoding="async" />
+      </div>
+
+      <div class="sub-hero-inner">
+        <div class="sub-hero-copy">
+          <h1 id="account-hero-title">Hola, <span id="account-user-name">Familia StepMind</span>.</h1>
+          <p class="sub-hero-lead">
+            Desde aquí puedes revisar tu perfil, gestionar tus preferencias de accesibilidad y publicar una reseña verificada sobre tu experiencia con StepMind.
+          </p>
+          <div class="sub-hero-actions">
+            <a href="admin.html" class="btn-hero-primary">Ir al Panel Admin / Padres</a>
+            <a href="juego.html" class="btn-quick-ghost">Ir al lanzador del Juego 3D</a>
+          </div>
+        </div>
+
+        <aside class="hero-ui-card" aria-label="Estado de sesión">
+          <div class="hero-card-head">
+            <span class="hero-card-title">Estado de la cuenta</span>
+            <span class="live-pill" id="account-session-badge">Sesión activa</span>
+          </div>
+          <div class="hero-metric-row">
+            <div class="hero-metric-box">
+              <span>Correo asociado</span>
+              <strong id="account-user-email" class="metric-email">familia@stepmind.app</strong>
+            </div>
+            <div class="hero-metric-box">
+              <span>Perfil</span>
+              <strong id="account-user-role">Familia</strong>
+            </div>
+            <div class="hero-metric-box">
+              <span>Plan actual</span>
+              <strong id="account-user-plan">Familia Gratis</strong>
+            </div>
+            <div class="hero-metric-box">
+              <span>Seguridad</span>
+              <strong>RGPD + PIN</strong>
+            </div>
+          </div>
+          <p class="form-status" id="account-status" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CORTINA CREMA: PREFERENCIAS + RESEÑAS (/api/reviews.php)
+         ===================================================== -->
+    <div class="sub-curtain">
+      <div class="sub-container">
+        <section class="account-grid" aria-label="Gestión de cuenta y reseñas">
+          <!-- Columna izquierda: Preferencias y accesos -->
+          <div class="account-col">
+            <article class="ui-panel">
+              <div class="ui-panel-head">
+                <h2 class="ui-panel-title">Preferencias rápidas</h2>
+                <span class="ui-badge is-mint">Guardado local</span>
+              </div>
+
+              <div class="toggle-list">
+                <div class="toggle-item">
+                  <div>
+                    <strong>Modo Lectura amigable (Dislexia)</strong>
+                    <span>Aumenta el espaciado en toda la web y se guarda en tu navegador.</span>
+                  </div>
+                  <button type="button" class="btn-inline-dyslexia" aria-pressed="false" style="margin-top: 0;">
+                    Aa Activar
+                  </button>
+                </div>
+
+                <div class="toggle-item">
+                  <div>
+                    <strong>Privacidad y exportación de datos</strong>
+                    <span>Consulta tus derechos RGPD o solicita una copia de tu actividad.</span>
+                  </div>
+                  <a href="privacidad.html" class="demo-chip">Ver RGPD</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Formulario para publicar reseña (/api/reviews.php POST) -->
+            <form class="f-card sand" id="review-form" novalidate>
+              <h2>Publica tu reseña</h2>
+              <p>Comparte tu experiencia con otras familias y docentes. Se mostrará en la comunidad tras validarse.</p>
+
+              <div class="f-row">
+                <label for="rev-rating">Valoración general</label>
+                <div class="rating-picker" role="radiogroup" aria-label="Valoración de 1 a 5 estrellas">
+                  <button type="button" class="star-btn is-selected" data-rating-val="5" aria-pressed="true">★★★★★ (5)</button>
+                  <button type="button" class="star-btn" data-rating-val="4" aria-pressed="false">★★★★☆ (4)</button>
+                  <button type="button" class="star-btn" data-rating-val="3" aria-pressed="false">★★★☆☆ (3)</button>
+                </div>
+                <input type="hidden" id="rev-rating" name="rating" value="5" />
+              </div>
+
+              <div class="f-row">
+                <label for="rev-comment">Tu opinión</label>
+                <textarea id="rev-comment" name="comment" rows="4" required minlength="10" placeholder="Cuéntanos qué mundo disfrutan más o cómo os ayuda el Panel de Padres..."></textarea>
+                <span class="field-error" id="err-rev-comment" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn-dark btn-full">Publicar reseña</button>
+              <p class="form-status" id="rev-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Columna derecha: Reseñas de la comunidad (/api/reviews.php GET) -->
+          <div class="account-col">
+            <section class="ui-panel" aria-labelledby="community-reviews-title">
+              <div class="ui-panel-head">
+                <h2 id="community-reviews-title" class="ui-panel-title">Reseñas recientes de la comunidad</h2>
+                <span class="ui-badge" id="reviews-count-badge">3 reseñas</span>
+              </div>
+
+              <div class="reviews-feed" id="reviews-feed">
+                <article class="review-card">
+                  <div class="review-card-top">
+                    <strong>Laura M.</strong>
+                    <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                  </div>
+                  <p>Mi hija de 7 años pide jugar a la Tiendita antes de cenar. Poder seguir su partida desde mi móvil con límite de tiempo me da muchísima tranquilidad.</p>
+                  <span class="review-meta">Familia · Hace 2 días</span>
+                </article>
+
+                <article class="review-card">
+                  <div class="review-card-top">
+                    <strong>Carlos R.</strong>
+                    <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                  </div>
+                  <p>El modo dislexia y poder imprimir el PDF con las 3 capas nos ayudó muchísimo para comentarlo con su tutora del colegio.</p>
+                  <span class="review-meta">Padre y orientador · Hace 5 días</span>
+                </article>
+
+                <article class="review-card">
+                  <div class="review-card-top">
+                    <strong>Elena Morales</strong>
+                    <span class="review-stars" aria-label="4 de 5 estrellas">★★★★☆</span>
+                  </div>
+                  <p>Lo usamos en sesiones de apoyo de lectoescritura con tablets del aula. Poder asignar solo los mundos de un objetivo concreto ahorra mucho tiempo.</p>
+                  <span class="review-meta">Docente PT/AL · Hace 1 semana</span>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="footer-logo" />
+      <nav class="footer-links" aria-label="Enlaces legales y de navegación">
+        <a href="index.html">Inicio</a>
+        <a href="padres.html">Padres</a>
+        <a href="profesionales.html">Docentes</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidad.html">Privacidad RGPD</a>
+      </nav>
+      <p class="footer-meta">StepMind · Sin anuncios para familias</p>
+    </div>
+  </footer>
+</body>
+</html>

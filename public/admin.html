@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin y Telemetría — StepMind</title>
+  <meta
+    name="description"
+    content="Panel de Padres y Administración de StepMind con gráficas de 3 capas, telemetría fiel del juego, gestión de perfiles y plan Familia Pro."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23182357'/%3E%3Cpath d='M32 10l6.6 13.4L53.4 25.5l-10.7 10.4 2.5 14.7L32 43.7 18.8 50.6l2.5-14.7L10.6 25.5l14.8-2.1z' fill='%23F6B93B'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css?v=13" />
+  <link rel="stylesheet" href="css/pages.css?v=4" />
+  <link rel="stylesheet" href="css/app.css?v=1" />
+  <script src="js/api.js?v=1" defer></script>
+  <script src="js/admin.js?v=1" defer></script>
+</head>
+<body class="page-sub">
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="topbar shown" id="topbar">
+    <a href="index.html" class="brand-link" aria-label="StepMind Inicio">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="brand-logo" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html">Web principal</a>
+      <a href="juego.html">Juego 3D</a>
+      <a href="admin.html" aria-current="page">Panel Admin</a>
+      <a href="mi-cuenta.html">Mi cuenta</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-dyslexia" id="dyslexia-toggle" aria-pressed="false">
+        Aa Lectura amigable
+      </button>
+      <a href="juego.html" class="btn-nav-gold">Volver al juego</a>
+      <button type="button" class="btn-quick-ghost btn-header-logout" id="admin-logout-btn">
+        Salir
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="admin-hero" aria-labelledby="admin-title">
+      <div class="admin-hero-inner">
+        <div class="admin-hero-copy">
+          <div class="admin-hero-badges">
+            <span class="ui-badge is-mint" id="dash-role-badge">Cargando rol...</span>
+            <span class="ui-badge" id="dash-plan-badge">Plan Gratis</span>
+          </div>
+          <h1 id="admin-title">Panel de Control StepMind</h1>
+          <p id="dash-subtitle">Cargando datos de tu cuenta y telemetría desde MySQL...</p>
+        </div>
+
+        <div class="admin-hero-actions">
+          <button type="button" class="btn-pro-cta" id="btn-open-pro">
+            ★ Hacerse Pro (6,90 €/mes)
+          </button>
+          <button type="button" class="btn-quick-ghost" id="btn-print-report">
+            Imprimir PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="admin-curtain">
+      <div class="admin-container">
+        <!-- Barra de pestañas y selector de niño -->
+        <div class="admin-toolbar">
+          <div class="admin-tabs" role="tablist" aria-label="Secciones del panel">
+            <button type="button" class="admin-tab is-active" data-dash-tab="telemetry" role="tab" aria-selected="true">
+              📊 Telemetría y Gráficas
+            </button>
+            <button type="button" class="admin-tab" data-dash-tab="settings" role="tab" aria-selected="false">
+              👨‍👩‍👧 Perfiles y Control Parental
+            </button>
+            <button type="button" class="admin-tab" id="tab-global-admin" data-dash-tab="global" role="tab" aria-selected="false" hidden>
+              🛡️ Administración Global (Admin)
+            </button>
+          </div>
+
+          <div class="child-switcher" id="child-switcher" aria-label="Seleccionar perfil infantil"></div>
+        </div>
+
+        <p class="form-status" id="dash-global-status" role="status" aria-live="polite"></p>
+
+        <!-- =====================================================
+             TAB 1: TELEMETRÍA Y GRÁFICAS DEL NIÑO
+             ===================================================== -->
+        <section id="panel-telemetry" role="tabpanel">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Sesiones completadas</span>
+              <strong class="kpi-value" id="kpi-sessions">0</strong>
+              <span class="kpi-sub" id="kpi-days">0 días activos</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Tiempo total jugado</span>
+              <strong class="kpi-value" id="kpi-minutes">0 min</strong>
+              <span class="kpi-sub" id="kpi-limit">Límite diario: 30 min</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Precisión media</span>
+              <strong class="kpi-value" id="kpi-accuracy">0%</strong>
+              <span class="kpi-sub">Media acumulada en los mundos</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Respuesta media</span>
+              <strong class="kpi-value" id="kpi-response">—</strong>
+              <span class="kpi-sub">Tiempo medio por reto / pantalla</span>
+            </article>
+          </div>
+
+          <!-- Señales preventivas orientativas -->
+          <div id="signals-container"></div>
+
+          <!-- Gráficas principales -->
+          <div class="charts-grid">
+            <!-- Gráfica 1: 3 Capas -->
+            <article class="dash-panel">
+              <div class="dash-panel-head">
+                <div>
+                  <h2>Comparativa en 3 Capas</h2>
+                  <p class="dash-panel-sub" id="layers-subtitle">Rango experto vs. media de su edad vs. progreso propio</p>
+                </div>
+              </div>
+
+              <div class="layer-world-filters" id="layer-world-filters"></div>
+
+              <div class="layer-bars-stack">
+                <div class="layer-bar-row">
+                  <div class="layer-bar-meta">
+                    <span>1. Rango propuesto por expertos</span>
+                    <strong id="val-layer-expert">0%</strong>
+                  </div>
+                  <div class="layer-track">
+                    <div class="layer-fill is-expert" id="bar-layer-expert" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="layer-bar-row">
+                  <div class="layer-bar-meta">
+                    <span>2. Media otros niños de su edad</span>
+                    <strong id="val-layer-peers">0%</strong>
+                  </div>
+                  <div class="layer-track">
+                    <div class="layer-fill is-peers" id="bar-layer-peers" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="layer-bar-row">
+                  <div class="layer-bar-meta">
+                    <span id="label-layer-child">3. Media del niño</span>
+                    <strong id="val-layer-child">0%</strong>
+                  </div>
+                  <div class="layer-track">
+                    <div class="layer-fill is-child" id="bar-layer-child" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Gráfica 2: Evolución de precisión y minutos (SVG) -->
+            <article class="dash-panel">
+              <div class="dash-panel-head">
+                <div>
+                  <h2>Evolución por partida</h2>
+                  <p class="dash-panel-sub">Precisión (%) en las últimas sesiones registradas</p>
+                </div>
+              </div>
+              <div class="svg-chart-wrap" id="accuracy-chart"></div>
+            </article>
+          </div>
+
+          <!-- Tabla de sesiones con telemetría detallada -->
+          <article class="dash-panel">
+            <div class="dash-panel-head">
+              <div>
+                <h2>Historial de sesiones (Telemetría StepMind)</h2>
+                <p class="dash-panel-sub">Pulsa «Ver telemetría» para inspeccionar el resumen fiel al motor del juego original.</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Juego / Sub-motor</th>
+                    <th>Duración</th>
+                    <th>Precisión</th>
+                    <th>Resp. media</th>
+                    <th>Señal</th>
+                    <th>Detalle</th>
+                  </tr>
+                </thead>
+                <tbody id="sessions-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- =====================================================
+             TAB 2: PERFILES INFANTILES Y CONTROL PARENTAL
+             ===================================================== -->
+        <section id="panel-settings" role="tabpanel" hidden>
+          <div class="settings-grid">
+            <form class="dash-panel" id="child-settings-form" novalidate>
+              <div class="dash-panel-head">
+                <div>
+                  <h2>Ajustes del perfil seleccionado</h2>
+                  <p class="dash-panel-sub" id="settings-child-name">Perfil actual</p>
+                </div>
+              </div>
+
+              <div class="f-row">
+                <label for="set-limit">Límite diario de tiempo: <strong id="set-limit-val">30 min</strong></label>
+                <input id="set-limit" type="range" min="10" max="120" step="5" value="30" />
+              </div>
+
+              <div class="f-row">
+                <label for="set-difficulty">Nivel de dificultad adaptativa (1–5)</label>
+                <select id="set-difficulty">
+                  <option value="1">Nivel 1 — Iniciación (4–5 años)</option>
+                  <option value="2">Nivel 2 — Consolidación (6–7 años)</option>
+                  <option value="3">Nivel 3 — Intermedio (8–9 años)</option>
+                  <option value="4">Nivel 4 — Avanzado (10–11 años)</option>
+                  <option value="5">Nivel 5 — Experto (12 años)</option>
+                </select>
+              </div>
+
+              <div class="f-check-row">
+                <input id="set-dyslexia" type="checkbox" />
+                <label for="set-dyslexia">Activar apoyo de lectura amigable / dislexia en los juegos</label>
+              </div>
+
+              <button type="submit" class="btn-dark btn-full">Guardar ajustes en MySQL</button>
+              <p class="form-status" id="settings-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="dash-panel">
+              <div class="dash-panel-head">
+                <div>
+                  <h2>Añadir nuevo perfil infantil</h2>
+                  <p class="dash-panel-sub" id="children-limit-info">Plan Gratis: hasta 2 perfiles · Plan Pro: hasta 5 perfiles.</p>
+                </div>
+              </div>
+
+              <form id="add-child-form" novalidate>
+                <div class="f-row">
+                  <label for="new-child-name">Nombre del niño/a</label>
+                  <input id="new-child-name" type="text" required minlength="2" placeholder="Ej. Hugo" />
+                </div>
+                <div class="f-row">
+                  <label for="new-child-age">Edad (4–12 años)</label>
+                  <input id="new-child-age" type="number" min="4" max="12" value="6" />
+                </div>
+                <div class="f-row">
+                  <label for="new-child-emoji">Avatar</label>
+                  <select id="new-child-emoji">
+                    <option value="🦊">🦊 Zorro</option>
+                    <option value="🚀">🚀 Cohete</option>
+                    <option value="🦉">🦉 Búho</option>
+                    <option value="🐼">🐼 Panda</option>
+                    <option value="🦁">🦁 León</option>
+                    <option value="🦄">🦄 Unicornio</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-dark btn-full">Crear perfil infantil</button>
+                <p class="form-status" id="add-child-status" role="status" aria-live="polite"></p>
+              </form>
+
+              <hr style="margin: 22px 0; border: 0; border-top: 1px solid rgba(19,22,41,0.1);" />
+
+              <form id="pin-form" novalidate>
+                <div class="f-row">
+                  <label for="parent-pin-input">PIN del Panel de Padres (4 dígitos)</label>
+                  <input id="parent-pin-input" type="text" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="1234" />
+                </div>
+                <button type="submit" class="btn-table">Actualizar PIN parental</button>
+                <p class="form-status" id="pin-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             TAB 3: ADMINISTRACIÓN GLOBAL (SOLO ROL ADMIN)
+             ===================================================== -->
+        <section id="panel-global" role="tabpanel" hidden>
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Usuarios registrados</span>
+              <strong class="kpi-value" id="adm-total-users">0</strong>
+              <span class="kpi-sub" id="adm-pro-users">0 cuentas Pro</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Perfiles infantiles</span>
+              <strong class="kpi-value" id="adm-total-children">0</strong>
+              <span class="kpi-sub">Con telemetría activa</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Sesiones en BD</span>
+              <strong class="kpi-value" id="adm-total-sessions">0</strong>
+              <span class="kpi-sub">Registros JSON de juego</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Consultas nuevas</span>
+              <strong class="kpi-value" id="adm-pending-contacts">0</strong>
+              <span class="kpi-sub" id="adm-total-reviews">0 reseñas publicadas</span>
+            </article>
+          </div>
+
+          <article class="dash-panel">
+            <div class="dash-panel-head">
+              <div>
+                <h2>Usuarios, Roles y Planes (RBAC)</h2>
+                <p class="dash-panel-sub">Cambios persistidos directamente en MySQL mediante /api/admin.php</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Plan</th>
+                    <th>Niños</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="dash-panel">
+            <div class="dash-panel-head">
+              <div>
+                <h2>Formularios de Contacto y Demos recibidos</h2>
+                <p class="dash-panel-sub">Enviados desde la portada, contacto.html y profesionales.html</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Remitente</th>
+                    <th>Asunto y mensaje</th>
+                    <th>Origen</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-contacts-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="dash-panel">
+            <div class="dash-panel-head">
+              <div>
+                <h2>Reseñas de la comunidad</h2>
+                <p class="dash-panel-sub">Publicadas desde Mi Cuenta</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Autor</th>
+                    <th>Valoración</th>
+                    <th>Comentario</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-reviews-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: TELEMETRÍA DETALLADA DE SESIÓN -->
+  <div class="modal-backdrop" id="telemetry-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tel-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="pill-tag is-admin" id="tel-modal-subgame">sub_game_id</span>
+          <h3 id="tel-modal-title">Detalle de telemetría</h3>
+        </div>
+        <button type="button" class="btn-modal-close" id="close-tel-modal" aria-label="Cerrar">×</button>
+      </div>
+      <p id="tel-modal-meta" class="dash-panel-sub"></p>
+      <div id="tel-modal-signal"></div>
+      <div class="telemetry-kv-grid" id="tel-modal-grid"></div>
+      <div id="tel-modal-extra"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: HACERSE PRO -->
+  <div class="modal-backdrop" id="pro-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="pill-tag is-pro">14 días gratis · Modo demostración</span>
+          <h3 id="pro-modal-title">StepMind Familia Pro</h3>
+        </div>
+        <button type="button" class="btn-modal-close" id="close-pro-modal" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="pro-billing-toggle">
+        <button type="button" class="layer-chip is-active" data-pro-billing="monthly">Mensual · 6,90 €/mes</button>
+        <button type="button" class="layer-chip" data-pro-billing="annual">Anual · 59 €/año (ahorra 28%)</button>
+      </div>
+
+      <div class="pro-price-box">
+        <strong id="pro-price-display">6,90 € / mes</strong>
+        <p style="margin: 6px 0 0; font-size: 0.86rem; color: #b9c6e6;">
+          En esta maqueta Full Stack el cambio se guarda directamente en MySQL sin cobro real.
+        </p>
+      </div>
+
+      <ul class="pro-feature-list">
+        <li>Acceso completo a los <strong>9 mundos educativos 3D</strong> sin anuncios.</li>
+        <li>Hasta <strong>5 perfiles infantiles</strong> con límites diarios y niveles independientes.</li>
+        <li>Seguimiento en directo con <strong>gráfica de 3 capas</strong> y detección preventiva orientativa.</li>
+        <li>Exportación de informes <strong>PDF imprimibles</strong> y modo dislexia completo.</li>
+      </ul>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <button type="button" class="btn-pro-cta" id="btn-confirm-pro">Activar Familia Pro ahora</button>
+        <button type="button" class="btn-table" id="btn-downgrade-free" hidden>Volver a Familia Gratis</button>
+      </div>
+      <p class="form-status" id="pro-modal-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="footer-logo" />
+      <nav class="footer-links" aria-label="Enlaces legales y de navegación">
+        <a href="index.html">Inicio</a>
+        <a href="juego.html">Juego 3D</a>
+        <a href="mi-cuenta.html">Mi cuenta</a>
+        <a href="privacidad.html">Privacidad RGPD</a>
+      </nav>
+      <p class="footer-meta">StepMind · Sin anuncios para familias</p>
+    </div>
+  </footer>
+</body>
+</html>

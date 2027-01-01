@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galaxia StepMind 3D (Demo) — StepMind</title>
+  <meta
+    name="description"
+    content="Lanzador de la galaxia educativa 3D de StepMind con acceso directo al Panel de Padres y Administración."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23182357'/%3E%3Cpath d='M32 10l6.6 13.4L53.4 25.5l-10.7 10.4 2.5 14.7L32 43.7 18.8 50.6l2.5-14.7L10.6 25.5l14.8-2.1z' fill='%23F6B93B'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css?v=13" />
+  <link rel="stylesheet" href="css/pages.css?v=4" />
+  <link rel="stylesheet" href="css/app.css?v=1" />
+  <script src="js/api.js?v=1" defer></script>
+  <script src="js/juego.js?v=1" defer></script>
+</head>
+<body class="page-sub page-game-dummy">
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="topbar shown" id="topbar">
+    <a href="index.html" class="brand-link" aria-label="StepMind Inicio">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="brand-logo" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html">Web principal</a>
+      <a href="juego.html" aria-current="page">Juego 3D</a>
+      <a href="admin.html">Panel Admin</a>
+      <a href="mi-cuenta.html">Mi cuenta</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-dyslexia" id="dyslexia-toggle" aria-pressed="false">
+        Aa Lectura amigable
+      </button>
+      <a href="admin.html" class="btn-nav-gold">Ir al Admin</a>
+      <button type="button" class="btn-quick-ghost btn-header-logout" id="game-logout-btn">
+        Salir
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" class="game-dummy-stage">
+    <div class="sub-hero-clouds" aria-hidden="true">
+      <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-left" decoding="async" />
+      <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-right" decoding="async" />
+    </div>
+
+    <section class="game-dummy-shell" aria-labelledby="game-dummy-title">
+      <div class="game-dummy-card">
+        <div class="game-dummy-topbar">
+          <div class="game-user-pill">
+            <span class="game-avatar-badge" id="game-child-emoji">🦊</span>
+            <div>
+              <strong id="game-child-label">Cargando perfil...</strong>
+              <span id="game-user-meta">Verificando sesión segura en PHP...</span>
+            </div>
+          </div>
+
+          <div class="game-top-badges">
+            <span class="ui-badge is-mint" id="game-role-badge">Sesión activa</span>
+            <span class="ui-badge" id="game-plan-badge">Plan Gratis</span>
+          </div>
+        </div>
+
+        <div class="game-viewport-mock">
+          <img
+            src="assets/studio/galaxy-preview-login.jpg"
+            alt="Vista previa de la galaxia educativa 3D de StepMind"
+            class="game-viewport-bg"
+          />
+          <div class="game-viewport-overlay">
+            <span class="game-demo-chip">Entorno Web Full Stack (UAX) · Vista previa del lanzador</span>
+            <h1 id="game-dummy-title">Aquí estaría el juego StepMind 3D</h1>
+            <p class="game-dummy-desc">
+              Has iniciado sesión correctamente. En producción, aquí se cargaría la galaxia interactiva 3D con los 9 mundos educativos y el registro de telemetría en tiempo real.
+            </p>
+
+            <div class="game-worlds-strip" aria-label="Mundos disponibles">
+              <span>📚 Lectura</span>
+              <span>✏️ Lectoescritura</span>
+              <span>🔢 Matemáticas</span>
+              <span>🧠 Atención</span>
+              <span>🧩 Lógica</span>
+              <span>🎹 Música</span>
+              <span>🌍 Idiomas</span>
+              <span>🧱 Bloques</span>
+              <span>♟️ Mesa</span>
+            </div>
+
+            <div class="game-dummy-cta-row">
+              <a href="admin.html" class="btn-hero-primary btn-admin-launch" id="btn-go-admin">
+                Ir al Panel Admin / Padres →
+              </a>
+              <a href="mi-cuenta.html" class="btn-quick-ghost">
+                Mi cuenta y reseñas
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-dummy-footer">
+          <p id="game-dummy-hint">
+            Consejo: entra en el Panel Admin para ver las gráficas de 3 capas, la telemetría fiel del juego original, cambiar a Plan Pro y gestionar roles.
+          </p>
+          <span class="game-pin-note">PIN parental de prueba: <strong id="game-pin-display">1234</strong></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="footer-logo" />
+      <nav class="footer-links" aria-label="Enlaces legales y de navegación">
+        <a href="index.html">Inicio</a>
+        <a href="admin.html">Panel Admin</a>
+        <a href="mi-cuenta.html">Mi cuenta</a>
+        <a href="privacidad.html">Privacidad RGPD</a>
+      </nav>
+      <p class="footer-meta">StepMind · Sin anuncios para familias</p>
+    </div>
+  </footer>
+</body>
+</html>
