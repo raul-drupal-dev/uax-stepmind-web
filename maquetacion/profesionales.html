@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StepMind para Docentes y Profesionales — Panel multialumno e informes PDF</title>
+  <meta
+    name="description"
+    content="Espacio dedicado de StepMind para docentes, logopedas, PT/AL y orientadores: panel multialumno, asignación por objetivo pedagógico, lectura en 3 capas e informes PDF imprimibles."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StepMind para Docentes y Profesionales — Seguimiento pedagógico real" />
+  <meta
+    property="og:description"
+    content="Gestiona aulas y consultas con perfiles aislados, asignación por área y dificultad, modo dislexia y exportación PDF conforme al RGPD."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23182357'/%3E%3Cpath d='M32 10l6.6 13.4L53.4 25.5l-10.7 10.4 2.5 14.7L32 43.7 18.8 50.6l2.5-14.7L10.6 25.5l14.8-2.1z' fill='%23F6B93B'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css?v=12" />
+  <link rel="stylesheet" href="css/pages.css?v=3" />
+  <script src="js/pages.js?v=3" defer></script>
+</head>
+<body class="page-sub">
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Botón flotante volver arriba -->
+  <button
+    type="button"
+    class="btn-back-top"
+    id="back-to-top"
+    aria-label="Volver arriba al inicio"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+    <span>Arriba</span>
+  </button>
+
+  <!-- Navegación principal compartida -->
+  <header class="topbar shown" id="topbar">
+    <a href="index.html" class="brand-link" aria-label="StepMind Inicio">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="brand-logo" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html#mundos">9 Mundos</a>
+      <a href="padres.html">Padres</a>
+      <a href="profesionales.html" aria-current="page">Docentes</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-dyslexia" id="dyslexia-toggle" aria-pressed="false">
+        Aa Lectura amigable
+      </button>
+      <a href="acceso.html" class="btn-nav-gold">Iniciar sesión</a>
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label="Abrir menú de navegación"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-panel" id="mobile-nav-panel" aria-label="Menú móvil" hidden>
+    <a href="index.html#mundos">9 Mundos</a>
+    <a href="padres.html">Padres</a>
+    <a href="profesionales.html" aria-current="page">Docentes y Profesionales</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+    <button type="button" class="mobile-dyslexia-btn" aria-pressed="false">Aa Lectura amigable</button>
+    <a href="acceso.html" class="mobile-nav-cta">Iniciar sesión</a>
+  </nav>
+
+  <main id="contenido">
+    <!-- =====================================================
+         HERO PROFESIONAL COMPACTO
+         ===================================================== -->
+    <section class="sub-hero" aria-labelledby="pro-hero-title">
+      <div class="sub-hero-clouds" aria-hidden="true">
+        <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-left" data-parallax="0.35" decoding="async" />
+        <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-right" data-parallax="0.45" decoding="async" />
+        <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-top" data-parallax="0.2" decoding="async" />
+      </div>
+
+      <div class="sub-hero-inner">
+        <div class="sub-hero-copy">
+          <h1 id="pro-hero-title">Seguimiento pedagógico real para tu aula y consulta.</h1>
+          <p class="sub-hero-lead">
+            Diseñado para docentes, logopedas, especialistas PT/AL y orientadores. Asigna ejercicios por objetivo, observa patrones en 3 capas y exporta informes PDF claros para tutorías y familias.
+          </p>
+
+          <div class="sub-hero-actions">
+            <a href="#solicitar-demo" class="btn-hero-primary">
+              Solicitar demo para centros
+            </a>
+          </div>
+
+          <ul class="sub-trust-list" aria-label="Ventajas para centros educativos">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              Panel multialumno
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              Privacidad RGPD
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              Sin instalación en Tablet y PC
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tarjeta resumen de aula en el Hero -->
+        <aside class="hero-ui-card" data-parallax="-0.2" aria-label="Vista rápida de panel multialumno">
+          <div class="hero-card-head">
+            <span class="hero-card-title">Grupo 2º Primaria · Vista rápida</span>
+            <span class="live-pill">4 activos hoy</span>
+          </div>
+
+          <div class="roster-list">
+            <div class="roster-row">
+              <div class="roster-student">
+                <span class="roster-avatar" aria-hidden="true">AM</span>
+                <div class="roster-name">
+                  <strong>Alumno A.M.</strong>
+                  <span>Lectoescritura</span>
+                </div>
+              </div>
+              <div class="ui-bar-track"><div class="ui-bar-fill is-mint" style="width: 86%;"></div></div>
+              <span class="ui-badge is-mint">Estable</span>
+            </div>
+
+            <div class="roster-row">
+              <div class="roster-student">
+                <span class="roster-avatar" aria-hidden="true">LR</span>
+                <div class="roster-name">
+                  <strong>Alumna L.R.</strong>
+                  <span>Cálculo mental</span>
+                </div>
+              </div>
+              <div class="ui-bar-track"><div class="ui-bar-fill is-gold" style="width: 68%;"></div></div>
+              <span class="ui-badge is-amber">Revisar</span>
+            </div>
+
+            <div class="roster-row">
+              <div class="roster-student">
+                <span class="roster-avatar" aria-hidden="true">DG</span>
+                <div class="roster-name">
+                  <strong>Alumno D.G.</strong>
+                  <span>Atención y lógica</span>
+                </div>
+              </div>
+              <div class="ui-bar-track"><div class="ui-bar-fill is-mint" style="width: 91%;"></div></div>
+              <span class="ui-badge is-mint">Avanza</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CORTINA CREMA FUNCIONAL CON CAPÍTULOS PEDAGÓGICOS
+         ===================================================== -->
+    <div class="sub-curtain">
+      <div class="chapter-nav-wrap">
+        <nav class="chapter-nav" aria-label="Capítulos para docentes y profesionales">
+          <a href="#multialumno" class="chapter-pill is-active">Multialumno</a>
+          <a href="#objetivos" class="chapter-pill">Objetivos</a>
+          <a href="#informes-centros" class="chapter-pill">Informes PDF</a>
+          <a href="#despliegue-rgpd" class="chapter-pill">Despliegue y RGPD</a>
+          <a href="#perfiles-uso" class="chapter-pill">Perfiles</a>
+          <a href="#solicitar-demo" class="chapter-pill">Pedir demo</a>
+        </nav>
+      </div>
+
+      <div class="sub-container">
+        <!-- CAPÍTULO 1: PANEL MULTIALUMNO -->
+        <section class="chapter-block" id="multialumno" aria-labelledby="cap-multi-title">
+          <div class="chapter-grid">
+            <div class="chapter-copy reveal-up">
+              <h2 id="cap-multi-title">Panel multialumno organizado por aula o consulta</h2>
+              <p class="chapter-lead">
+                Visualiza la evolución de todo tu grupo de un vistazo sin mezclar datos entre estudiantes. Cada alumno mantiene su historial privado, accesible y ordenado para tutorías y seguimiento continuo.
+              </p>
+
+              <ul class="check-list">
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Filtros por clase o grupo de apoyo:</strong> separa alumnado ordinario, sesiones de PT/AL o seguimiento de logopedia en un clic.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Identificación responsable:</strong> trabaja con iniciales o códigos internos de aula para reforzar la privacidad en sesiones compartidas.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Detección de cambios de ritmo:</strong> localiza con rapidez qué alumno necesita ajustar dificultad o cambiar de área.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="chapter-visual reveal-up" data-parallax="0.26">
+              <div class="ui-panel" aria-label="Selector interactivo de grupo de aula">
+                <div class="ui-panel-head">
+                  <span class="ui-panel-title">Listado de alumnado</span>
+                  <span class="ui-badge is-mint">Perfiles aislados</span>
+                </div>
+
+                <div class="hero-card-tabs" role="tablist" aria-label="Filtrar grupo de aula">
+                  <button type="button" class="demo-chip is-active" data-roster-filter="todos" role="tab" aria-selected="true">Todos</button>
+                  <button type="button" class="demo-chip" data-roster-filter="primaria" role="tab" aria-selected="false">2º Primaria</button>
+                  <button type="button" class="demo-chip" data-roster-filter="apoyo" role="tab" aria-selected="false">Apoyo PT/AL</button>
+                </div>
+
+                <div class="roster-list">
+                  <div class="roster-row" data-group="primaria">
+                    <div class="roster-student">
+                      <span class="roster-avatar" aria-hidden="true">AM</span>
+                      <div class="roster-name">
+                        <strong>Alumno A.M.</strong>
+                        <span>2º Primaria · Lectura y cálculo</span>
+                      </div>
+                    </div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill is-mint" style="width: 86%;"></div></div>
+                    <span class="ui-badge is-mint">Activo</span>
+                  </div>
+
+                  <div class="roster-row" data-group="apoyo">
+                    <div class="roster-student">
+                      <span class="roster-avatar" aria-hidden="true">LR</span>
+                      <div class="roster-name">
+                        <strong>Alumna L.R.</strong>
+                        <span>Apoyo PT/AL · Modo dislexia</span>
+                      </div>
+                    </div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill is-gold" style="width: 68%;"></div></div>
+                    <span class="ui-badge is-amber">Revisión</span>
+                  </div>
+
+                  <div class="roster-row" data-group="primaria">
+                    <div class="roster-student">
+                      <span class="roster-avatar" aria-hidden="true">DG</span>
+                      <div class="roster-name">
+                        <strong>Alumno D.G.</strong>
+                        <span>2º Primaria · Lógica y bloques</span>
+                      </div>
+                    </div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill is-mint" style="width: 91%;"></div></div>
+                    <span class="ui-badge is-mint">Activo</span>
+                  </div>
+
+                  <div class="roster-row" data-group="apoyo">
+                    <div class="roster-student">
+                      <span class="roster-avatar" aria-hidden="true">SP</span>
+                      <div class="roster-name">
+                        <strong>Alumna S.P.</strong>
+                        <span>Apoyo PT/AL · Ritmo lector</span>
+                      </div>
+                    </div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill" style="width: 74%;"></div></div>
+                    <span class="ui-badge">En curso</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 2: ASIGNACIÓN POR OBJETIVO PEDAGÓGICO -->
+        <section class="chapter-block is-reversed" id="objetivos" aria-labelledby="cap-obj-title">
+          <div class="chapter-grid">
+            <div class="chapter-copy reveal-up">
+              <h2 id="cap-obj-title">Adapta cada actividad al objetivo pedagógico del alumno</h2>
+              <p class="chapter-lead">
+                En lugar de un catálogo abierto sin foco, puedes activar mundos, áreas y niveles de dificultad concretos para que cada sesión de clase o consulta trabaje justo la competencia que necesitas reforzar.
+              </p>
+
+              <ul class="check-list">
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Selección por competencias:</strong> combina lectoescritura, cálculo, atención, memoria, lógica o idiomas según el plan individual.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Dificultad progresiva:</strong> ajusta el punto de partida (Inicial, Medio o Avanzado) para mantener la motivación sin frustración.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Modo dislexia por alumno:</strong> activa la lectura amigable solo en los perfiles que la necesiten.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="chapter-visual reveal-up" data-parallax="-0.26">
+              <div class="ui-panel" aria-label="Configurador interactivo de objetivos pedagógicos">
+                <div class="ui-panel-head">
+                  <span class="ui-panel-title">Asignación por objetivo</span>
+                  <span class="ui-badge">Alumna L.R.</span>
+                </div>
+
+                <div class="toggle-list">
+                  <div class="toggle-item">
+                    <div>
+                      <strong>Lectoescritura</strong>
+                      <span>Decodificación, sílabas y comprensión</span>
+                    </div>
+                    <button type="button" class="switch-toggle" role="switch" aria-checked="true" data-area-name="Lectoescritura" aria-label="Activar Lectoescritura"></button>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div>
+                      <strong>Cálculo y lógica numérica</strong>
+                      <span>Operaciones cotidianas y secuencias</span>
+                    </div>
+                    <button type="button" class="switch-toggle" role="switch" aria-checked="true" data-area-name="Cálculo" aria-label="Activar Cálculo"></button>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div>
+                      <strong>Atención y memoria</strong>
+                      <span>Concentración sostenida y patrones</span>
+                    </div>
+                    <button type="button" class="switch-toggle" role="switch" aria-checked="false" data-area-name="Atención" aria-label="Activar Atención"></button>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div>
+                      <strong>Lógica espacial</strong>
+                      <span>Bloques, ajedrez y resolución de pasos</span>
+                    </div>
+                    <button type="button" class="switch-toggle" role="switch" aria-checked="false" data-area-name="Lógica" aria-label="Activar Lógica"></button>
+                  </div>
+                </div>
+
+                <div class="seg-group" role="group" aria-label="Nivel de dificultad">
+                  <button type="button" class="seg-btn" data-difficulty="Inicial" aria-pressed="false">Inicial</button>
+                  <button type="button" class="seg-btn" data-difficulty="Medio" aria-pressed="true">Medio</button>
+                  <button type="button" class="seg-btn" data-difficulty="Avanzado" aria-pressed="false">Avanzado</button>
+                </div>
+
+                <p class="assignment-summary" id="assignment-summary" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 3: INFORMES PDF Y LECTURA EN 3 CAPAS -->
+        <section class="chapter-block" id="informes-centros" aria-labelledby="cap-pdf-pro-title">
+          <div class="chapter-grid">
+            <div class="chapter-copy reveal-up">
+              <h2 id="cap-pdf-pro-title">Informes PDF listos para tutorías y expedientes</h2>
+              <p class="chapter-lead">
+                Convierte las sesiones de práctica en documentos claros con la comparativa en 3 capas (rango experto, media de su edad y media propia del alumno) para compartir con familias o el equipo de orientación.
+              </p>
+
+              <ul class="check-list">
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Ahorro real en preparación de tutorías:</strong> resume semanas de sesiones en una hoja clara e imprimible.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Puente entre centro y casa:</strong> las familias entienden fácilmente qué se está trabajando y cómo acompañar desde el hogar.</span>
+                </li>
+              </ul>
+
+              <div class="legal-note-box" role="note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <p><strong>Aviso orientativo:</strong> las señales y comparativas en 3 capas sirven exclusivamente como apoyo pedagógico y <strong>no constituyen un diagnóstico clínico</strong>.</p>
+              </div>
+            </div>
+
+            <div class="chapter-visual reveal-up" data-parallax="0.24">
+              <article class="pdf-sheet" aria-label="Vista previa de informe pedagógico PDF">
+                <div class="pdf-sheet-top">
+                  <div>
+                    <strong>StepMind · Informe Pedagógico</strong>
+                    <span>Alumna L.R. · Grupo Apoyo PT/AL · Trimestre actual</span>
+                  </div>
+                  <span class="ui-badge is-mint">PDF Imprimible</span>
+                </div>
+
+                <div class="pdf-mini-bars">
+                  <div>
+                    <div class="layer-metric-head"><span>1. Rango experto (objetivo)</span><strong>78%</strong></div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill" style="width: 78%;"></div></div>
+                  </div>
+                  <div>
+                    <div class="layer-metric-head"><span>2. Media de su franja de edad</span><strong>72%</strong></div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill is-mint" style="width: 72%;"></div></div>
+                  </div>
+                  <div>
+                    <div class="layer-metric-head"><span>3. Evolución propia de L.R.</span><strong>81%</strong></div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill is-gold" style="width: 81%;"></div></div>
+                  </div>
+                </div>
+
+                <div class="pdf-sheet-foot">
+                  <button type="button" class="pdf-action-btn" data-pdf-action="pdf-status-pro">
+                    Generar PDF de muestra
+                  </button>
+                  <span class="pdf-status-msg" id="pdf-status-pro" role="status" aria-live="polite"></span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 4: DESPLIEGUE SIN FRICCIÓN Y RGPD -->
+        <section class="chapter-block is-reversed" id="despliegue-rgpd" aria-labelledby="cap-rgpd-title">
+          <div class="chapter-grid">
+            <div class="chapter-copy reveal-up">
+              <h2 id="cap-rgpd-title">Listo en el navegador del aula, sin anuncios y conforme al RGPD</h2>
+              <p class="chapter-lead">
+                StepMind funciona directamente desde el navegador en las tablets y ordenadores que ya tiene tu centro, sin instalaciones complejas ni distracciones comerciales.
+              </p>
+
+              <ul class="check-list">
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Tablets y ordenadores del aula:</strong> diseñado para pantalla amplia con controles claros para edades de 5 a 12 años.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Entorno cerrado y seguro:</strong> 0 anuncios, sin enlaces externos para el alumno y gestión de datos conforme al RGPD.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Accesibilidad integrada:</strong> el botón de lectura amigable para dislexia está disponible en cualquier momento.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="chapter-visual reveal-up" data-parallax="-0.22">
+              <div class="ui-panel">
+                <div class="ui-panel-head">
+                  <span class="ui-panel-title">Requisitos técnicos del centro</span>
+                  <span class="ui-badge is-mint">Cero fricción</span>
+                </div>
+                <div class="hero-metric-row">
+                  <div class="hero-metric-box">
+                    <span>Instalación local</span>
+                    <strong>No necesaria</strong>
+                  </div>
+                  <div class="hero-metric-box">
+                    <span>Publicidad</span>
+                    <strong>0 anuncios</strong>
+                  </div>
+                  <div class="hero-metric-box">
+                    <span>Dispositivos</span>
+                    <strong>Tablet y PC</strong>
+                  </div>
+                  <div class="hero-metric-box">
+                    <span>Privacidad</span>
+                    <strong>RGPD Europa</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- BANDA TAGLINE REVEAL -->
+      <section class="tagline-band" aria-label="Mensaje principal para docentes y especialistas">
+        <p class="tagline-reveal">
+          Menos tiempo ordenando hojas sueltas y más tiempo acompañando a cada alumno.
+        </p>
+      </section>
+
+      <!-- PERFILES DE USO + BANNER + FAQ + FORMULARIO DEMO -->
+      <div class="sub-container">
+        <section class="usecases-band" id="perfiles-uso" aria-labelledby="perfiles-uso-title">
+          <div class="usecases-head">
+            <h2 id="perfiles-uso-title">Cómo se adapta StepMind a cada perfil profesional</h2>
+            <p>Una misma base de seguimiento flexible para aula ordinaria, sesiones individuales y coordinación de centro.</p>
+          </div>
+
+          <div class="usecases-grid">
+            <article class="usecase-card reveal-up">
+              <div class="usecase-head-row">
+                <span class="usecase-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </span>
+                <h3>Docentes de Infantil y Primaria</h3>
+              </div>
+              <p>Rincones digitales con propósito curricular, seguimiento por grupo y refuerzo motivador para cálculo y lectura.</p>
+            </article>
+
+            <article class="usecase-card reveal-up">
+              <div class="usecase-head-row">
+                <span class="usecase-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </span>
+                <h3>Logopedas y especialistas PT/AL</h3>
+              </div>
+              <p>Trabajo específico en lectoescritura, ritmo, memoria y atención con modo dislexia y exportación PDF para cada expediente.</p>
+            </article>
+
+            <article class="usecase-card reveal-up">
+              <div class="usecase-head-row">
+                <span class="usecase-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <h3>Orientadores y academias</h3>
+              </div>
+              <p>Visión consolidada en 3 capas para coordinar pautas con familias y documentar la evolución a lo largo del curso.</p>
+            </article>
+          </div>
+
+          <aside class="sub-cta-banner" aria-label="Acceso rápido a demostración">
+            <div>
+              <h3>¿Quieres ver el panel multialumno en directo?</h3>
+              <p>Te enseñamos en 15 minutos cómo organizar tus grupos, asignar objetivos y exportar informes PDF con ejemplos reales.</p>
+            </div>
+            <a href="#solicitar-demo" class="btn-hero-primary">Reservar demo</a>
+          </aside>
+        </section>
+
+        <!-- FAQ CENTROS -->
+        <section class="faq-section" id="faq-centros" aria-labelledby="faq-centros-title">
+          <div class="faq-head">
+            <h2 id="faq-centros-title">Preguntas frecuentes de docentes y centros</h2>
+            <p class="a-lead">Detalles prácticos sobre licencias, privacidad de alumnado y puesta en marcha.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>¿Podemos empezar con un aula piloto antes de desplegarlo en todo el centro?</summary>
+              <p>Sí. Configuramos pruebas guiadas con uno o varios grupos para que el equipo docente valide el seguimiento y los informes PDF antes de decidir.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Qué datos personales se necesitan para crear perfiles de alumnos?</summary>
+              <p>Puedes trabajar con iniciales o códigos internos del centro. Toda la gestión cumple el RGPD y no existe publicidad ni compartición de datos con terceros.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Necesita soporte informático o instalación en las tablets del colegio?</summary>
+              <p>No. StepMind se ejecuta directamente en el navegador moderno de cualquier tablet o PC del aula, sin paquetes locales que mantener.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Se pueden compartir los informes PDF con las familias en las tutorías?</summary>
+              <p>Sí. El formato PDF está diseñado en lenguaje claro y visual para que tanto especialistas como madres y padres entiendan la evolución de las 3 capas.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Incluye planes específicos para consultas privadas de logopedia o psicopedagogía?</summary>
+              <p>Sí. Disponemos de modalidades flexibles según número de alumnos activos, tanto para especialistas independientes como para colegios completos.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- FORMULARIO DEDICADO DE DEMO PARA CENTROS / PROFESIONALES -->
+        <section class="sub-closing-section" id="solicitar-demo" aria-labelledby="demo-form-title">
+          <form class="f-card sand" id="demo-form" novalidate>
+            <h2 id="demo-form-title">Solicitar demo para tu centro o consulta</h2>
+            <p>Déjanos tus datos y el equipo de StepMind contactará contigo en menos de 24 horas para preparar una sesión adaptada a tu perfil.</p>
+
+            <div class="f-row">
+              <label for="demo-name">Nombre y centro o consulta</label>
+              <input id="demo-name" name="name" type="text" required minlength="2" placeholder="CEIP Santa Clara / Elena Morales" />
+              <span class="field-error" id="err-demo-name" aria-live="polite"></span>
+            </div>
+
+            <div class="f-row">
+              <label for="demo-email">Correo profesional</label>
+              <input id="demo-email" name="email" type="email" required placeholder="elena.morales@centro.edu.es" />
+              <span class="field-error" id="err-demo-email" aria-live="polite"></span>
+            </div>
+
+            <div class="f-row">
+              <label for="demo-role">Perfil principal</label>
+              <select id="demo-role" name="role">
+                <option value="Docente de Infantil o Primaria">Docente de Infantil o Primaria</option>
+                <option value="Logopeda o especialista PT/AL">Logopeda o especialista PT/AL</option>
+                <option value="Orientación o dirección de centro">Orientación o dirección de centro</option>
+                <option value="Academia o formación complementaria">Academia o formación complementaria</option>
+              </select>
+            </div>
+
+            <div class="f-row">
+              <label for="demo-message">¿Qué te gustaría ver en la demo?</label>
+              <textarea id="demo-message" name="message" rows="3" required minlength="10" placeholder="Cuéntanos cursos, número aproximado de alumnos o áreas prioritarias..."></textarea>
+              <span class="field-error" id="err-demo-message" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn-dark btn-full">Solicitar demo personalizada</button>
+            <p class="form-status" id="demo-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="footer-logo" />
+      <nav class="footer-links" aria-label="Enlaces legales y de navegación">
+        <a href="index.html">Inicio</a>
+        <a href="padres.html">Padres</a>
+        <a href="profesionales.html">Docentes</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidad.html">Privacidad RGPD</a>
+        <a href="acceso.html">Acceso</a>
+      </nav>
+      <p class="footer-meta">StepMind · Entorno educativo sin anuncios</p>
+    </div>
+  </footer>
+</body>
+</html>

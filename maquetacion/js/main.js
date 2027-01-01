@@ -1360,6 +1360,41 @@
   }
 
   // -------------------------------------------------------
+  // 4B. MOBILE NAVIGATION PANEL
+  // -------------------------------------------------------
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileNavPanel = document.getElementById('mobile-nav-panel');
+  if (mobileMenuBtn && mobileNavPanel) {
+    const closeMobileMenu = () => {
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.setAttribute('aria-label', 'Abrir menú de navegación');
+      mobileNavPanel.hidden = true;
+    };
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        closeMobileMenu();
+      } else {
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        mobileMenuBtn.setAttribute('aria-label', 'Cerrar menú de navegación');
+        mobileNavPanel.hidden = false;
+      }
+    });
+
+    mobileNavPanel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+        closeMobileMenu();
+        mobileMenuBtn.focus();
+      }
+    });
+  }
+
+  // -------------------------------------------------------
   // 5. INTERACTIVE TABLET VIDEO + LIVE PARENT CONSOLE SYNC
   // -------------------------------------------------------
   const DEMO_SCENES = [
@@ -1413,8 +1448,6 @@
   const tabletScreen = document.getElementById('tablet-screen');
   const tabletVideo = document.getElementById('tablet-demo-video');
   const tabletImg = document.getElementById('tablet-preview-img');
-  const hudGameName = document.getElementById('hud-game-name');
-  const hudGamePrompt = document.getElementById('hud-game-prompt');
   const hudStepBtns = document.querySelectorAll('.hud-step');
   const childBtns = document.querySelectorAll('.child-tab[data-child]');
   const telTime = document.getElementById('tel-time');
@@ -1442,14 +1475,6 @@
     const data = scene[currentChild];
     if (!scene || !data) return;
 
-    if (hudGameName) {
-      hudGameName.textContent = '';
-      const dot = document.createElement('span');
-      dot.className = 'hud-live-dot';
-      dot.setAttribute('aria-hidden', 'true');
-      hudGameName.append(dot, ` Jugando ahora · ${scene.game}`);
-    }
-    if (hudGamePrompt) hudGamePrompt.textContent = scene.prompt;
     if (!videoReady && tabletImg && tabletImg.getAttribute('src') !== scene.img) {
       if (animateImg && tabletScreen) {
         tabletScreen.classList.add('is-switching');

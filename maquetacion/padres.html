@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StepMind para Padres — Seguimiento en directo, 3 capas y control con PIN</title>
+  <meta
+    name="description"
+    content="Descubre cómo funciona el Panel de Padres de StepMind: acceso con PIN, hasta 5 perfiles infantiles, límite de tiempo diario, lectura en 3 capas, modo dislexia e informes PDF imprimibles."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StepMind para Padres — Acompaña su aprendizaje con tranquilidad" />
+  <meta
+    property="og:description"
+    content="Seguimiento en directo en remoto, control con PIN, modo lectura amigable e informes PDF imprimibles sin anuncios."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23182357'/%3E%3Cpath d='M32 10l6.6 13.4L53.4 25.5l-10.7 10.4 2.5 14.7L32 43.7 18.8 50.6l2.5-14.7L10.6 25.5l14.8-2.1z' fill='%23F6B93B'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css?v=12" />
+  <link rel="stylesheet" href="css/pages.css?v=3" />
+  <script src="js/pages.js?v=3" defer></script>
+</head>
+<body class="page-sub">
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Botón flotante volver arriba -->
+  <button
+    type="button"
+    class="btn-back-top"
+    id="back-to-top"
+    aria-label="Volver arriba al inicio"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+    <span>Arriba</span>
+  </button>
+
+  <!-- Navegación principal compartida -->
+  <header class="topbar shown" id="topbar">
+    <a href="index.html" class="brand-link" aria-label="StepMind Inicio">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="brand-logo" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html#mundos">9 Mundos</a>
+      <a href="padres.html" aria-current="page">Padres</a>
+      <a href="profesionales.html">Docentes</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-dyslexia" id="dyslexia-toggle" aria-pressed="false">
+        Aa Lectura amigable
+      </button>
+      <a href="acceso.html" class="btn-nav-gold">Iniciar sesión</a>
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label="Abrir menú de navegación"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-panel" id="mobile-nav-panel" aria-label="Menú móvil" hidden>
+    <a href="index.html#mundos">9 Mundos</a>
+    <a href="padres.html" aria-current="page">Padres</a>
+    <a href="profesionales.html">Docentes y Profesionales</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+    <button type="button" class="mobile-dyslexia-btn" aria-pressed="false">Aa Lectura amigable</button>
+    <a href="acceso.html" class="mobile-nav-cta">Iniciar sesión</a>
+  </nav>
+
+  <main id="contenido">
+    <!-- =====================================================
+         HERO ESPACIAL COMPACTO PARA PADRES
+         ===================================================== -->
+    <section class="sub-hero" aria-labelledby="padres-hero-title">
+      <div class="sub-hero-clouds" aria-hidden="true">
+        <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-left" data-parallax="0.35" decoding="async" />
+        <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-right" data-parallax="0.45" decoding="async" />
+        <img src="assets/studio/cloud-3d.webp" alt="" class="sub-cloud sub-cloud-top" data-parallax="0.2" decoding="async" />
+      </div>
+
+      <div class="sub-hero-inner">
+        <div class="sub-hero-copy">
+          <h1 id="padres-hero-title">Observa cómo aprende, sin sentarte encima.</h1>
+          <p class="sub-hero-lead">
+            Cada juego ha sido seleccionado y adaptado por edad y nivel por expertos en educación y desarrollo infantil. Desde tu Panel de Padres protegido con PIN acompañas a todos tus hijos en tiempo real.
+          </p>
+
+          <div class="sub-hero-actions">
+            <a href="#acceso-familias" class="btn-hero-primary">
+              Empezar gratis con mi familia
+            </a>
+          </div>
+
+          <ul class="sub-trust-list" aria-label="Garantías de seguridad y privacidad">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              0 anuncios
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              Privacidad RGPD
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              Optimizado para Tablet y PC
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tarjeta interactiva en vivo del Hero -->
+        <aside class="hero-ui-card" data-parallax="-0.2" aria-label="Vista rápida del Panel de Padres en vivo">
+          <div class="hero-card-head">
+            <span class="hero-card-title">Panel de Padres</span>
+            <span class="live-pill" id="hero-live-status">En vivo · Lucía · 7 años</span>
+          </div>
+
+          <div class="hero-card-tabs" role="tablist" aria-label="Cambiar perfil infantil de muestra">
+            <button type="button" class="demo-chip is-active" data-hero-child="lucia" role="tab" aria-selected="true">Lucía · 7 años</button>
+            <button type="button" class="demo-chip" data-hero-child="mateo" role="tab" aria-selected="false">Mateo · 9 años</button>
+          </div>
+
+          <div class="hero-metric-row">
+            <div class="hero-metric-box">
+              <span>Actividad actual</span>
+              <strong id="hero-live-world">Mundo Lectoescritura</strong>
+            </div>
+            <div class="hero-metric-box">
+              <span>Tiempo de hoy</span>
+              <strong id="hero-live-time">18 min hoy</strong>
+            </div>
+          </div>
+
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-meta">
+              <span>Aciertos en la partida (<strong id="hero-live-streak">9 / 10</strong>)</span>
+              <strong id="hero-live-pct">84%</strong>
+            </div>
+            <div class="ui-bar-track">
+              <div class="ui-bar-fill is-gold" id="hero-live-bar" style="width: 84%;"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CORTINA CREMA FUNCIONAL CON CAPÍTULOS SEPARADOS
+         ===================================================== -->
+    <div class="sub-curtain">
+      <!-- Subnavegación sticky por capítulos -->
+      <div class="chapter-nav-wrap">
+        <nav class="chapter-nav" aria-label="Capítulos de la guía para padres">
+          <a href="#control-pin" class="chapter-pill is-active">PIN y límites</a>
+          <a href="#tres-capas" class="chapter-pill">En directo y 3 capas</a>
+          <a href="#dislexia-alertas" class="chapter-pill">Dislexia y señales</a>
+          <a href="#informe-pdf" class="chapter-pill">Informes PDF</a>
+          <a href="#soporte-stepmind" class="chapter-pill">Apoyo profesional</a>
+          <a href="#planes-padres" class="chapter-pill">Planes</a>
+        </nav>
+      </div>
+
+      <div class="sub-container">
+        <!-- CAPÍTULO 1: CONTROL CON PIN, MÚLTIPLES HIJOS Y LÍMITE DIARIO -->
+        <section class="chapter-block" id="control-pin" aria-labelledby="cap-pin-title">
+          <div class="chapter-grid">
+            <div class="chapter-copy reveal-up">
+              <h2 id="cap-pin-title">Control sin batallas desde una sola cuenta familiar</h2>
+              <p class="chapter-lead">
+                Configura tiempos y ajustes en segundos con tu código PIN personal. Cada hijo disfruta de su propio perfil, su ritmo y su nivel sin mezclar progresos.
+              </p>
+
+              <ul class="check-list">
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Acceso exclusivo con PIN:</strong> los niños juegan con autonomía mientras los ajustes y métricas quedan siempre protegidos para adultos.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Hasta 5 perfiles independientes:</strong> adapta los juegos por edad (recomendado a partir de 5–6 hasta 12 años) para hermanos en la misma cuenta familiar.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Límite de tiempo diario amable:</strong> decide cuántos minutos juega al día y StepMind cierra la sesión de forma serena al terminar.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="chapter-visual reveal-up" data-parallax="0.28">
+              <div class="ui-panel" aria-label="Simulador interactivo de PIN y límite diario">
+                <div class="ui-panel-head">
+                  <span class="ui-panel-title">Control Parental con PIN</span>
+                  <span class="ui-badge is-mint">Hasta 5 perfiles</span>
+                </div>
+
+                <div class="pin-dots" aria-hidden="true">
+                  <div class="pin-slot filled"></div>
+                  <div class="pin-slot filled"></div>
+                  <div class="pin-slot filled"></div>
+                  <div class="pin-slot filled"></div>
+                </div>
+
+                <div class="pin-keypad" role="group" aria-label="Teclado numérico de demostración para PIN">
+                  <button type="button" class="pin-key" data-pin-key="1">1</button>
+                  <button type="button" class="pin-key" data-pin-key="2">2</button>
+                  <button type="button" class="pin-key" data-pin-key="3">3</button>
+                  <button type="button" class="pin-key" data-pin-key="4">4</button>
+                  <button type="button" class="pin-key" data-pin-key="5">5</button>
+                  <button type="button" class="pin-key" data-pin-key="clear">Borrar</button>
+                </div>
+
+                <p class="pin-feedback" id="pin-feedback" role="status" aria-live="polite">
+                  Pulsa los números para probar el acceso protegido con PIN.
+                </p>
+
+                <div class="limit-control">
+                  <div class="limit-head">
+                    <label for="daily-limit-slider">Límite diario de sesión</label>
+                    <span class="limit-pill" id="daily-limit-value">30 min</span>
+                  </div>
+                  <input
+                    type="range"
+                    id="daily-limit-slider"
+                    class="limit-slider"
+                    min="15"
+                    max="60"
+                    step="5"
+                    value="30"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 2: SEGUIMIENTO EN DIRECTO Y LECTURA EN 3 CAPAS -->
+        <section class="chapter-block is-reversed" id="tres-capas" aria-labelledby="cap-capas-title">
+          <div class="chapter-grid">
+            <div class="chapter-copy reveal-up">
+              <h2 id="cap-capas-title">Seguimiento en directo y lectura en 3 capas</h2>
+              <p class="chapter-lead">
+                Desde tu móvil o portátil ves a qué juego está jugando en ese momento, cuánto tarda por pantalla y qué aciertos o errores aparecen. Al finalizar, cada partida se traduce en tres referencias claras.
+              </p>
+
+              <ul class="check-list">
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Capa 1 · Rango experto:</strong> referencia esperada propuesta por expertos en educación para ese juego y nivel.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Capa 2 · Media de su edad:</strong> contexto equilibrado frente a otros niños de su misma franja de edad.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Capa 3 · Media propia:</strong> evolución personal de tu hijo comparada consigo mismo para celebrar mejoras reales.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="chapter-visual reveal-up" data-parallax="-0.26">
+              <div class="ui-panel" aria-label="Comparativa interactiva en 3 capas">
+                <div class="ui-panel-head">
+                  <span class="ui-panel-title">Resumen en 3 capas</span>
+                  <span class="ui-badge" id="p-layers-tag">Comprensión Lectora · Últimos 14 días</span>
+                </div>
+
+                <div class="hero-card-tabs" role="tablist" aria-label="Seleccionar área de aprendizaje">
+                  <button type="button" class="demo-chip is-active" data-layer-area="lectura" role="tab" aria-selected="true">Lectura</button>
+                  <button type="button" class="demo-chip" data-layer-area="calculo" role="tab" aria-selected="false">Cálculo</button>
+                  <button type="button" class="demo-chip" data-layer-area="atencion" role="tab" aria-selected="false">Atención</button>
+                </div>
+
+                <div class="layers-card-list">
+                  <div>
+                    <div class="layer-metric-head">
+                      <span>1. Rango propuesto por expertos</span>
+                      <strong id="p-val-expert">78%</strong>
+                    </div>
+                    <div class="ui-bar-track">
+                      <div class="ui-bar-fill" id="p-bar-expert" style="width: 78%;"></div>
+                    </div>
+                    <p class="layer-metric-note">Referencia pedagógica según edad y dificultad seleccionada.</p>
+                  </div>
+
+                  <div>
+                    <div class="layer-metric-head">
+                      <span>2. Media de niños de su edad</span>
+                      <strong id="p-val-peers">71%</strong>
+                    </div>
+                    <div class="ui-bar-track">
+                      <div class="ui-bar-fill is-sand" id="p-bar-peers" style="width: 71%;"></div>
+                    </div>
+                    <p class="layer-metric-note">Datos agregados y anónimos de su mismo rango de edad.</p>
+                  </div>
+
+                  <div>
+                    <div class="layer-metric-head">
+                      <span>3. Media propia de Lucía</span>
+                      <strong id="p-val-child">84%</strong>
+                    </div>
+                    <div class="ui-bar-track">
+                      <div class="ui-bar-fill is-gold" id="p-bar-child" style="width: 84%;"></div>
+                    </div>
+                    <p class="layer-metric-note">Tendencia positiva en sus últimas 6 partidas completas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 3: DETECCIÓN PREVENTIVA Y MODO DISLEXIA -->
+        <section class="chapter-block" id="dislexia-alertas" aria-labelledby="cap-dislexia-title">
+          <div class="chapter-grid">
+            <div class="chapter-copy reveal-up">
+              <h2 id="cap-dislexia-title">Adaptabilidad para dislexia y señales preventivas</h2>
+              <p class="chapter-lead">
+                StepMind incorpora un modo de lectura amigable que aumenta el espaciado entre letras, palabras y líneas en toda la experiencia, junto a observación preventiva en juegos clave.
+              </p>
+
+              <ul class="check-list">
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Lectura amigable en un toque:</strong> reduce la fatiga visual y facilita la decodificación en pantalla grande (Tablet y PC).</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Observación de patrones tempranos:</strong> detecta confusiones frecuentes de letras espejo (b, d, p, q), pausas de ritmo lector o bloqueos en cálculo.</span>
+                </li>
+              </ul>
+
+              <button type="button" class="btn-inline-dyslexia" aria-pressed="false">
+                Aa Probar Lectura amigable ahora mismo
+              </button>
+
+              <div class="legal-note-box" role="note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <p><strong>Aviso orientativo:</strong> los motores de detección muestran únicamente recomendaciones y señales educativas; <strong>no constituyen un diagnóstico</strong> ni sustituyen la valoración de un profesional.</p>
+              </div>
+            </div>
+
+            <div class="chapter-visual reveal-up" data-parallax="0.24">
+              <div class="ui-panel" aria-label="Ejemplo de panel de señales preventivas">
+                <div class="ui-panel-head">
+                  <span class="ui-panel-title">Señales orientativas del mes</span>
+                  <span class="ui-badge is-amber">Solo orientativo</span>
+                </div>
+
+                <div class="layers-card-list">
+                  <div class="hero-metric-box">
+                    <span>Lectoescritura · Letras espejo (b / d / p / q)</span>
+                    <strong>Ritmo estable</strong>
+                    <p class="layer-metric-note">Sin confusiones repetidas en las últimas 4 sesiones.</p>
+                  </div>
+
+                  <div class="hero-metric-box">
+                    <span>Cálculo rápido · Sumas con llevada</span>
+                    <strong>Sugerencia de refuerzo</strong>
+                    <p class="layer-metric-note">Recomendamos activar nivel inicial en La Tiendita durante 1 semana.</p>
+                  </div>
+
+                  <div class="hero-metric-box">
+                    <span>Accesibilidad visual</span>
+                    <strong>Modo dislexia disponible</strong>
+                    <p class="layer-metric-note">Activación independiente por perfil infantil.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 4: INFORMES PDF IMPRIMIBLES -->
+        <section class="chapter-block is-reversed" id="informe-pdf" aria-labelledby="cap-pdf-title">
+          <div class="chapter-grid">
+            <div class="chapter-copy reveal-up">
+              <h2 id="cap-pdf-title">Informes PDF imprimibles para compartir con su especialista</h2>
+              <p class="chapter-lead">
+                Cuando quieras comentar su evolución en una tutoría escolar o con su logopeda, genera un informe limpio en PDF listo para imprimir o enviar por correo.
+              </p>
+
+              <ul class="check-list">
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Lectura clara en una página:</strong> tiempos, evolución por mundo, comparativa de 3 capas y notas orientativas.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Privacidad bajo tu control:</strong> los datos pertenecen siempre a tu cuenta familiar y solo salen cuando tú decides exportarlos.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="chapter-visual reveal-up" data-parallax="-0.24">
+              <article class="pdf-sheet" aria-label="Vista previa de informe PDF imprimible">
+                <div class="pdf-sheet-top">
+                  <div>
+                    <strong>Informe de progreso StepMind</strong>
+                    <span>Perfil: Lucía · 7 años · Periodo: últimos 30 días</span>
+                  </div>
+                  <span class="ui-badge">PDF A4</span>
+                </div>
+
+                <div class="pdf-mini-bars">
+                  <div>
+                    <div class="layer-metric-head"><span>Comprensión lectora</span><strong>84%</strong></div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill is-gold" style="width: 84%;"></div></div>
+                  </div>
+                  <div>
+                    <div class="layer-metric-head"><span>Matemáticas y cálculo</span><strong>79%</strong></div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill" style="width: 79%;"></div></div>
+                  </div>
+                  <div>
+                    <div class="layer-metric-head"><span>Lógica y atención</span><strong>82%</strong></div>
+                    <div class="ui-bar-track"><div class="ui-bar-fill is-mint" style="width: 82%;"></div></div>
+                  </div>
+                </div>
+
+                <div class="pdf-sheet-foot">
+                  <button type="button" class="pdf-action-btn" data-pdf-action="pdf-status-padres">
+                    Probar exportación PDF
+                  </button>
+                  <span class="pdf-status-msg" id="pdf-status-padres" role="status" aria-live="polite"></span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 5: ASISTENCIA CON PROFESIONALES STEPMIND -->
+        <section class="chapter-block" id="soporte-stepmind" aria-labelledby="cap-soporte-title">
+          <div class="chapter-grid">
+            <div class="chapter-copy reveal-up">
+              <h2 id="cap-soporte-title">Acompañamiento humano más allá de la pantalla</h2>
+              <p class="chapter-lead">
+                No te dejamos solo interpretando gráficas. El equipo de profesionales de StepMind te ayuda a ajustar el recorrido digital y, cuando hace falta, ofrece apoyo pedagógico tradicional fuera del juego.
+              </p>
+
+              <ul class="check-list">
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Ajuste dentro del juego:</strong> recomendaciones concretas de qué mundos y niveles priorizar según las necesidades actuales de tu hijo.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Soporte pedagógico fuera del juego:</strong> orientación y clases de repaso en asignaturas escolares cuando el niño necesita refuerzo personal.</span>
+                </li>
+                <li>
+                  <span class="check-ico" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span><strong>Uso honesto por dispositivo:</strong> pensado para Tablet y PC, donde la pantalla amplia cuida la postura y la usabilidad de cada ejercicio.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="chapter-visual reveal-up" data-parallax="0.22">
+              <div class="ui-panel">
+                <div class="ui-panel-head">
+                  <span class="ui-panel-title">Dos niveles de apoyo familiar</span>
+                  <span class="ui-badge is-mint">Equipo StepMind</span>
+                </div>
+                <div class="layers-card-list">
+                  <div class="hero-metric-box">
+                    <span>Dentro de la plataforma</span>
+                    <strong>Plan de juegos a medida</strong>
+                    <p class="layer-metric-note">Te proponemos el orden ideal de mundos y niveles para reforzar lectura, cálculo o atención sin frustración.</p>
+                  </div>
+                  <div class="hero-metric-box">
+                    <span>Fuera de la pantalla</span>
+                    <strong>Pedagogía y repaso escolar</strong>
+                    <p class="layer-metric-note">Acompañamiento humano con profesionales de StepMind para consolidar asignaturas del colegio.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- BANDA TAGLINE REVEAL (PALABRA A PALABRA AL HACER SCROLL) -->
+      <section class="tagline-band" aria-label="Mensaje principal de StepMind para familias">
+        <p class="tagline-reveal">
+          Acompaña su progreso real cada día, sin convertir el aprendizaje en una batalla.
+        </p>
+      </section>
+
+      <!-- CIERRE: PLANES + FAQ + ACCESO GOOGLE/APPLE -->
+      <div class="sub-container">
+        <section class="sub-closing-section" id="planes-padres" aria-labelledby="planes-padres-title">
+          <h2 id="planes-padres-title">Empieza gratis hoy y amplía solo si lo necesitas</h2>
+          <p class="a-lead">Sin permanencia, sin anuncios y con 14 días de prueba en Familia Pro.</p>
+
+          <div class="offer-pro">
+            <div>
+              <h3>StepMind Familia Pro</h3>
+              <p>Los 9 mundos educativos completos, hasta 5 perfiles infantiles, seguimiento en directo en 3 capas, informes PDF imprimibles y modo dislexia.</p>
+              <div class="pro-tags">
+                <span>14 días gratis</span>
+                <span>Hasta 5 perfiles</span>
+                <span>Seguimiento 3 capas</span>
+                <span>PDF imprimible</span>
+              </div>
+            </div>
+            <div class="pro-price-col">
+              <div class="pro-num">6,90€</div>
+              <div class="pro-sub">al mes · o 59€ al año</div>
+              <a href="#acceso-familias" class="btn-orange btn-full">Empezar prueba gratis</a>
+              <p class="pro-guarantee">14 días gratis · Cancela cuando quieras</p>
+            </div>
+          </div>
+
+          <div class="offer-subs">
+            <div class="sub-card">
+              <div>
+                <h4>Familia Gratis · 0€</h4>
+                <p>Mundos esenciales, hasta 2 perfiles infantiles y entorno seguro sin anuncios.</p>
+              </div>
+              <a href="#acceso-familias" class="btn-sand">Entrar gratis</a>
+            </div>
+            <div class="sub-card">
+              <div>
+                <h4>¿Eres docente o logopeda?</h4>
+                <p>Consulta el espacio dedicado para aulas, consultas y seguimiento multialumno.</p>
+              </div>
+              <a href="profesionales.html" class="btn-sand">Ir a Docentes</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ FAMILIAS -->
+        <section class="faq-section" id="faq-familias" aria-labelledby="faq-familias-title">
+          <div class="faq-head">
+            <h2 id="faq-familias-title">Preguntas frecuentes de familias</h2>
+            <p class="a-lead">Respuestas directas sobre privacidad, PIN, dislexia y dispositivos recomendados.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>¿A partir de qué edad recomendáis usar StepMind?</summary>
+              <p>Recomendamos StepMind a partir de los 5–6 años (hasta los 12 años). Desaconsejamos dejar tablets a niños más pequeños; cualquier uso en edades inferiores deberá estar siempre supervisado, validado y bajo responsabilidad exclusiva de madres, padres o tutores legales.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Qué protege exactamente el código PIN del Panel de Padres?</summary>
+              <p>El PIN bloquea el acceso a los ajustes de tiempo, la gestión de perfiles, las gráficas en 3 capas y la exportación de informes PDF para que solo los adultos puedan consultarlos o cambiarlos.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Puedo ver en directo qué juega mi hijo desde otro dispositivo?</summary>
+              <p>Sí. Mientras tu hijo juega en la tablet o el ordenador, tú puedes abrir el Panel de Padres en remoto desde tu móvil o portátil y ver la actividad en curso, los tiempos y el resumen final.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Las alertas preventivas equivalen a un diagnóstico médico o escolar?</summary>
+              <p>No. StepMind ofrece únicamente señales y recomendaciones educativas basadas en la actividad de juego. No sustituye en ningún caso la valoración de un logopeda, orientador o especialista.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Por qué recomendáis Tablet y PC en lugar de móvil para jugar?</summary>
+              <p>Muchos juegos de lectoescritura, ajedrez, bloques y cálculo necesitan pantalla amplia para leerse con comodidad y evitar pulsaciones accidentales. El móvil es ideal para que tú revises el Panel de Padres.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Qué incluye la privacidad RGPD de StepMind?</summary>
+              <p>Cero publicidad, cero venta de datos a terceros y ningún chat abierto con desconocidos. Todos los registros permanecen privados dentro de tu cuenta familiar.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Puedo cancelar Familia Pro durante los 14 días de prueba?</summary>
+              <p>Sí. Puedes cambiar a Familia Gratis o cancelar en cualquier momento sin penalizaciones ni trámites complejos.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- ACCESO DIRECTO GOOGLE / APPLE -->
+        <section class="sub-closing-section" id="acceso-familias" aria-labelledby="acceso-familias-title">
+          <div class="oauth-card">
+            <div>
+              <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="oauth-logo" />
+              <h3 id="acceso-familias-title">Crea tu cuenta familiar en segundos</h3>
+              <p>Accede directamente con Google o Apple para configurar tus perfiles infantiles y tu PIN parental sin formularios largos.</p>
+            </div>
+
+            <div>
+              <div class="oauth-stack">
+                <button type="button" class="btn-oauth google" data-provider="Google">
+                  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.1 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>
+                  <span>Continuar con Google</span>
+                </button>
+                <button type="button" class="btn-oauth apple" data-provider="Apple">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+                  <span>Continuar con Apple</span>
+                </button>
+              </div>
+              <p class="oauth-status" id="oauth-status" role="status" aria-live="polite"></p>
+              <p class="oauth-note">Optimizado para Tablet y PC · Acceso seguro RGPD · Sin anuncios</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="assets/studio/stepmind-logo-official.webp" alt="StepMind" class="footer-logo" />
+      <nav class="footer-links" aria-label="Enlaces legales y de navegación">
+        <a href="index.html">Inicio</a>
+        <a href="padres.html">Padres</a>
+        <a href="profesionales.html">Docentes</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidad.html">Privacidad RGPD</a>
+        <a href="acceso.html">Acceso</a>
+      </nav>
+      <p class="footer-meta">StepMind · Sin anuncios para familias</p>
+    </div>
+  </footer>
+</body>
+</html>
