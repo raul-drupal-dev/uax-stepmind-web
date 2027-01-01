@@ -126,3 +126,36 @@ Registro cronológico y estructurado de las instrucciones (*prompts*) utilizadas
 > **Prompt:** «Revisa el vídeo grabado en `maquetacion/juego-stepmind.mov`, edítalo eliminando tiempos muertos y acelerando transiciones lentas, e intégralo dentro del mockup de tablet de la Zona de Padres. Quita las menciones a voces/audios, elimina los saltos de carga de mundos 3D, retira la capa blanca y deja únicamente los botones de etapa flotando abajo a la izquierda dentro de la tablet con barra de progreso animada.»
 >
 > **Resultado y decisión:** Se analizó el vídeo original (`4 min 06 s`, `138 MB`), se recortaron tiempos muertos, saltos de carga 3D (*«Cargando el planeta…»*, cielo en blanco entre biblioteca y cuento y *«Volviendo al planeta…»*), menús intermedios y el cierre estático final, generando un bucle limpio de `45,7 s` (`3,5 MB`) en `maquetacion/assets/studio/stepmind-demo-tablet.mp4`. Se mantuvo el mockup compacto (`16:10` con encuadre inferior `object-position: center bottom` para ver las teclas del piano), se eliminó la capa blanca dejando solo los 5 botones translúcidos (`Cuentos · Ajedrez · Piano · Laberinto · Sopa`) flotando abajo a la izquierda con relleno progresivo a 60 fps (`--prog` mediante `requestAnimationFrame`), se retiraron los falsos botones no clicables y se eliminaron las referencias a voces/audios en el Acto 3.
+
+---
+
+## Fase 7 — Páginas dedicadas de Padres y Docentes / Profesionales
+
+### Prompt 20 · Estrategia visual y bocetos en imagen de las páginas de Padres y Docentes
+> **Prompt:** «Creo que estamos listos para crear la página de padres y la página de docentes. Quiero seguir la estética de la home, pero sin tanto jaleo (aquí no necesitamos los mundos 3D), con un enfoque más funcional. Mantén el efecto parallax explicando cada funcionalidad por separado porque hay mucho que mostrar. Usa las *skills* de diseño y crea primero un diseño en imagen con estas ideas antes de programar nada.»
+>
+> **Resultado y decisión:** Aplicando `landing-page-design`, `impeccable` y `ui-ux-pro-max`, se definió una arquitectura funcional coherente con la Home (hero espacial compacto con nubes sutiles en parallax ligero, cortina crema redondeada de `44 px`, subnavegación *sticky* por capítulos, bloques alternos con parallax únicamente en las tarjetas visuales —nunca en el texto— y banda intermedia *Tagline Reveal* palabra a palabra). Se generaron los dos bocetos completos en imagen para validar visualmente `padres.html` y `profesionales.html` antes de escribir código.
+
+### Prompt 21 · Maquetación completa de `padres.html` y `profesionales.html` con base compartida
+> **Prompt:** «Materializa ambos diseños aprobados manteniendo la coherencia con la home y actualiza el historial de prompts.»
+>
+> **Resultado y decisión:** Se creó la base compartida `maquetacion/css/pages.css` y `maquetacion/js/pages.js` (HTML5 semántico, CSS3 puro, JS vanilla sin código inline para compatibilidad CSP, modo lectura amigable persistente en `localStorage`, parallax suavizado por `requestAnimationFrame` con soporte `prefers-reduced-motion` y *Tagline Reveal*). Se maquetaron `maquetacion/padres.html` (panel en vivo en hero, simulador interactivo de PIN y límite diario, comparativa interactiva de 3 capas, prueba en vivo de modo dislexia + aviso legal de no diagnóstico, hoja PDF imprimible, apoyo profesional *on-game/off-game*, planes, FAQ y acceso Google/Apple) y `maquetacion/profesionales.html` (panel multialumno filtrable por aula/grupo, asignador interactivo de objetivos pedagógicos y dificultad, informe PDF para tutorías, requisitos RGPD, 3 perfiles profesionales, FAQ y formulario validado de solicitud de demo). Se conectó la navegación cruzada desde `maquetacion/index.html` y se pasó el detector automático de `impeccable` corrigiendo contraste, interlineado y jerarquía de tarjetas.
+
+### Prompt 22 · Auditoría con los kits de diseño y efecto parallax de cortina subiendo sobre el Hero
+> **Prompt:** «Pasa ambas páginas por los kits de diseño para comprobar que están bien ajustadas, y haz además que en Padres y Docentes el cuerpo suba con efecto parallax por encima del título del Hero.»
+>
+> **Resultado y decisión:** Se auditaron `padres.html` y `profesionales.html` con capturas reales en `1440 px` y `390 px` frente a `impeccable`, `landing-page-design` y `ui-ux-pro-max`. Se corrigieron los bloques `.reveal-up` para partir siempre de un estado visible (`opacity: 1`), el contraste del footer con fondo espacial oscuro (`--bg-space-deep`), badges `nowrap` y objetivos táctiles de `44 px` en móvil (incluyendo el botón *Aa Lectura amigable* en el menú móvil). Finalmente, se fijó `.sub-hero` con `position: sticky; top: 0` en escritorio (y retroceso suave con `scale`, `translate3d` y velo progresivo `--hero-dim` a 60 fps) para que la cortina redondeada `.sub-curtain` suba limpiamente por encima del título al hacer scroll, degradando de forma natural en móvil y `prefers-reduced-motion`.
+
+---
+
+## Fase 8 — Cierre del mapa completo de páginas y criterio de edad responsable
+
+### Prompt 23 · Definición y maquetación del resto de páginas del producto y la rúbrica Full Stack
+> **Prompt:** «Con la Home, Padres y Docentes ya tenemos una buena base. ¿Qué otras páginas recomiendas crear (como Quiénes somos o Contacto) antes de pasar a PHP y la base de datos? Crea esas páginas.»
+>
+> **Resultado y decisión:** Alineando el producto real con `RUBRICA.md` y `CONTROL_MIGRACION.md`, se diseñaron y maquetaron 6 nuevas páginas sobre la base compartida (`css/pages.css` y `js/pages.js`, 100 % HTML5 semántico y JS vanilla sin código inline para compatibilidad CSP): `nosotros.html` (misión, metodología de 3 capas, compromiso ético y equipo), `contacto.html` (canales directos, selector de perfil y formulario validado listo para `/api/contact.php`), `acceso.html` (pestañas *Iniciar sesión / Crear cuenta* con Google/Apple y validación en vivo de política de contraseñas seguras listo para `/api/login.php` y `/api/register.php`), `mi-cuenta.html` (área privada con cierre de sesión y publicación segura de reseñas con `textContent` para `/api/reviews.php`), `privacidad.html` (RGPD, protección de menores, términos y cookies) y `404.html`. Se unificaron además la barra de navegación superior, el menú móvil y el footer en las 9 páginas.
+
+### Prompt 24 · Ajuste de la franja de edad recomendada y uso responsable de pantallas
+> **Prompt:** «En varios textos aparece que StepMind es para menores de 3 a 12 años, pero nuestra idea real es a partir de 5–6 años en adelante; desaconsejamos dejar tablets a niños tan pequeños y cualquier uso por debajo de esa edad deberá estar supervisado, validado y bajo responsabilidad de los padres.»
+>
+> **Resultado y decisión:** Se eliminaron todas las menciones a 3 y 4 años en toda la maquetación (`index.html`, `padres.html`, `profesionales.html`, `nosotros.html` y `privacidad.html`), estableciendo la recomendación oficial en **5–6 a 12 años**. Se incorporó de forma visible el compromiso de uso responsable de pantallas en *Nosotros* («Pantallas solo cuando toca»), en el FAQ de *Padres* y formalmente en el apartado *Protección de menores y uso en centros* de `privacidad.html`.
