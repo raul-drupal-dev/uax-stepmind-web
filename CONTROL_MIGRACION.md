@@ -58,10 +58,10 @@ Este archivo mantiene el inventario técnico para que, tras presentar el proyect
 - [x] Repositorio aislado creado (`uax-stepmind-web`)
 - [x] Enunciado PDF copiado en `docs/Proyecto_Full_Stack.pdf`
 - [x] Rúbrica y requisitos de seguridad definidos en `RUBRICA.md`
-- [ ] Entorno Docker (Apache + PHP + MySQL + phpMyAdmin)
-- [ ] Esquema de base de datos (`database/stepmind_web.sql`)
-- [ ] UD 2: HTML5 + CSS3 Landing StepMind
-- [ ] UD 3: JS + DOM + Validaciones cliente
-- [ ] UD 4 + UD 5: Backend PHP POO + MySQL + Seguridad avanzada
-- [ ] UD 6: Integración completa Fetch API + JSON + Responsive avanzado
-- [ ] Documentación final (`README.md`, `documentacion_proyecto.md`) y `.zip` de entrega
+- [x] Entorno Docker (Apache + PHP + MySQL + phpMyAdmin)
+- [x] Esquema de base de datos (`database/stepmind_web.sql`)
+- [x] UD 2: HTML5 + CSS3 Landing StepMind
+- [x] UD 3: JS + DOM + Validaciones cliente
+- [x] UD 4 + UD 5: Backend PHP POO + MySQL + Seguridad avanzada
+- [x] UD 6: Integración completa Fetch API + JSON + Responsive avanzado
+- [ ] Documentación final (`documentacion_proyecto.md`) y `.zip` de entrega

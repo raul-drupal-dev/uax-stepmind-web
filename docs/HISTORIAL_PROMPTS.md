@@ -159,3 +159,17 @@ Registro cronológico y estructurado de las instrucciones (*prompts*) utilizadas
 > **Prompt:** «En varios textos aparece que StepMind es para menores de 3 a 12 años, pero nuestra idea real es a partir de 5–6 años en adelante; desaconsejamos dejar tablets a niños tan pequeños y cualquier uso por debajo de esa edad deberá estar supervisado, validado y bajo responsabilidad de los padres.»
 >
 > **Resultado y decisión:** Se eliminaron todas las menciones a 3 y 4 años en toda la maquetación (`index.html`, `padres.html`, `profesionales.html`, `nosotros.html` y `privacidad.html`), estableciendo la recomendación oficial en **5–6 a 12 años**. Se incorporó de forma visible el compromiso de uso responsable de pantallas en *Nosotros* («Pantallas solo cuando toca»), en el FAQ de *Padres* y formalmente en el apartado *Protección de menores y uso en centros* de `privacidad.html`.
+
+---
+
+## Fase 9 — Entorno Docker, Backend PHP POO + MySQL, Roles y Panel con Telemetría Real
+
+### Prompt 25 · Puesta en marcha Full Stack (Docker, Makefile, README, Login con roles, pantalla dummy del juego y Panel Admin con telemetría fiel)
+> **Prompt:** «Ya estamos listos para crear la web Full Stack: añade Docker, `Makefile` y `README.md` cumpliendo la rúbrica. Implementa un login real con capa de roles (admin y padre con su hijo) para que tras entrar se cargue una página dummy indicando «aquí estaría el juego» con un botón para ir al panel de administración/padres. Incluye un niño precargado con datos inventados pero fieles a la telemetría del juego original StepMind, gráficas, opción de hacerse Pro y persistencia en backend para todos los formularios. Configura Docker para que sea accesible desde otro ordenador de la red.»
+>
+> **Resultado y decisión:** Se creó el stack completo en `docker-compose.yml` (`php:8.3-apache`, `mysql:8.0` y `phpmyadmin:5.2`) enlazado a `0.0.0.0:8090` y `0.0.0.0:8091` para acceso en red local (`LAN`), junto con `Makefile`, `.env.example` y `README.md`. Se construyó el backend en PHP 8.3 Orientado a Objetos (`src/Core/*`, `src/Models/*`, `src/Repositories/*`, fuera del `DocumentRoot`) y los endpoints JSON en `api/` con PDO sin emulación, Argon2id, CSRF (`hash_equals`), RBAC, Rate Limiting y cabeceras CSP sin `unsafe-inline` en scripts. Se diseñó `database/stepmind_web.sql` con telemetría JSON fiel a `StepMind/src/lib/telemetryTypes.ts` para **Lucía (7 años)** y **Mateo (9 años)**. Se migró la maquetación a `public/`, se añadieron `public/juego.html` (lanzador dummy) y `public/admin.html` (gráficas de 3 capas, gráfica SVG de precisión, modal de telemetría detallada, cambio a Familia Pro, gestión de perfiles/PIN y pestaña de Administración Global exclusiva para `admin`), y se conectaron todos los formularios al backend mediante `public/js/api.js`.
+
+### Prompt 26 · Botón de acceso rápido para el rol Docente en las pruebas demo
+> **Prompt:** «Para las pruebas demo, además de las cuentas de padre y admin, añade también el acceso rápido de docente.»
+>
+> **Resultado y decisión:** Se incorporó el tercer botón de autocompletado en `public/acceso.html` para la cuenta `elena@colegio.es` (rol `docente`, plan `Pro`, alumna/o **Mateo**) y se ajustó la cuadrícula en `public/css/app.css` para mostrar los 3 roles (`Padre`, `Docente`, `Administrador`) de forma equilibrada.
